@@ -1,91 +1,21 @@
 {
   "source": "https://flightplan.romatsa.ro/init/notam/restrictiiro",
-  "checkedAt": "2026-11-29T09:21:28.295671+00:00",
-  "date": "2026-11-29",
+  "checkedAt": "2026-11-30T21:23:36.394384+00:00",
+  "date": "2026-11-30",
   "windowLocal": {
     "from": "12:00",
-    "to": "16:36"
+    "to": "16:35"
   },
   "radiusKm": 75.0,
   "maxAltitude": "FL100",
   "items": [
     {
-      "notam": "D4330/26",
-      "from": "2611290800",
-      "to": "2611291500",
-      "schedule": null,
-      "lower": "GND",
-      "upper": "FL060) From:2026-11-29 08:00 Till:2026-11-29 15:00 (",
-      "description": "NAVIGATION WARNING. GLD FLT WILL TAKE PLACE INTO THE FLW AREA: 453843N0253754E-454233N0254914E-453953N0255514E-453221N0254805E 453843N0253754E",
-      "severity": "orange",
-      "shape": {
-        "type": "polygon",
-        "points": [
-          [
-            45.64527777777778,
-            25.631666666666668
-          ],
-          [
-            45.70916666666667,
-            25.820555555555554
-          ],
-          [
-            45.664722222222224,
-            25.920555555555556
-          ],
-          [
-            45.53916666666667,
-            25.80138888888889
-          ],
-          [
-            45.64527777777778,
-            25.631666666666668
-          ]
-        ]
-      }
-    },
-    {
-      "notam": "D4329/26",
-      "from": "2611290800",
-      "to": "2611291500",
-      "schedule": null,
-      "lower": "GND",
-      "upper": "FL090) From:2026-11-29 06:00 Till:2026-11-29 14:00 (",
-      "description": "NAVIGATION WARNING. GLD FLT WILL TAKE PLACE INTO THE FLW AREA: 452037N0253658E-452736N0252223E-453843N0253754E-453221N0254805E 452037N0253658E",
-      "severity": "orange",
-      "shape": {
-        "type": "polygon",
-        "points": [
-          [
-            45.343611111111116,
-            25.616111111111113
-          ],
-          [
-            45.46,
-            25.373055555555556
-          ],
-          [
-            45.64527777777778,
-            25.631666666666668
-          ],
-          [
-            45.53916666666667,
-            25.80138888888889
-          ],
-          [
-            45.343611111111116,
-            25.616111111111113
-          ]
-        ]
-      }
-    },
-    {
-      "notam": "M7628/26",
-      "from": "2611290600",
-      "to": "2611292200",
+      "notam": "M7662/26",
+      "from": "2611300600",
+      "to": "2611302200",
       "schedule": null,
       "lower": "300FT AGL",
-      "upper": "2000FT AGL) From:2026-11-29 06:00 Till:2026-11-29 22:00 (",
+      "upper": "2000FT AGL) From:2026-11-30 06:00 Till:2026-11-30 22:00 (",
       "description": "NAVIGATION WARNING. MIL FLT WILL TAKE PLACE INTO AN AREA BOUNDED BY 5NM EITHER SIDE OF A STRAIGHT LINE CONNECTING THE FLW POINTS OF COORD: 442332N0274336E-442146N0272328E-450200N0263522E-453535N0262054E 454842N0264553E-452920N0272912E-443512N0275617E-442332N0274336E FLT WILL BE COOR BTN CIV AND MIL ATC",
       "severity": "orange",
       "shape": {
@@ -127,12 +57,12 @@
       }
     },
     {
-      "notam": "M7627/26",
-      "from": "2611290600",
-      "to": "2611292200",
+      "notam": "M7661/26",
+      "from": "2611300600",
+      "to": "2611302200",
       "schedule": null,
       "lower": "1500FT AGL",
-      "upper": "FL105) From:2026-11-29 06:00 Till:2026-11-29 22:00 (",
+      "upper": "FL105) From:2026-11-30 06:00 Till:2026-11-30 22:00 (",
       "description": "NAVIGATION WARNING. MIL FLT WILL TAKE PLACE INTO AN AREA BOUNDED BY 5NM EITHER SIDE OF A STRAIGHT LINE CONNECTING THE FLW POINTS OF COORD: 442332N0274336E-443828N0274613E-444821N0274110E-445734N0270900E 445804N0264843E-451400N0262927E-451426N0262207E-452900N0261517E 454000N0260100E-455123N0260816E-452928N0260711E-460213N0260331E 460408N0261802E-455123N0260816E-454000N0260100E-452900N0261517E 451426N0262207E-451400N0262927E-445804N0264843E-445734N0270900E 444821N0274110E-440919N0273125E-442332N0274336E FLT WILL BE COOR BTN CIV AND MIL ATC",
       "severity": "orange",
       "shape": {
@@ -234,12 +164,12 @@
       }
     },
     {
-      "notam": "M7625/26",
-      "from": "2611290600",
-      "to": "2611292200",
+      "notam": "M7659/26",
+      "from": "2611300600",
+      "to": "2611302200",
       "schedule": null,
       "lower": "500FT AGL",
-      "upper": "FL105) From:2026-11-29 06:00 Till:2026-11-29 22:00 (",
+      "upper": "FL105) From:2026-11-30 06:00 Till:2026-11-30 22:00 (",
       "description": "NAVIGATION WARNING. MIL FLT WILL TAKE PLACE INTO AN AREA BOUNDED BY 5NM EITHER SIDE OF A STRAIGHT LINE CONNECTING THE FLW POINTS OF COORD: 442332N0274336E-443828N0274613E-451300N0265800E-453440N0255602E 460943N0242117E-463015N0235320E-471454N0215135E-463015N0235320E 462304N0245800E-460500N0252200E-460943N0242117E-453440N0255602E 451300N0265800E-443828N0274613E-442332N0274336E FLT WILL BE COOR BTN CIV AND MIL ATC",
       "severity": "orange",
       "shape": {
@@ -309,12 +239,12 @@
       }
     },
     {
-      "notam": "M7624/26",
-      "from": "2611290600",
-      "to": "2611292200",
+      "notam": "M7658/26",
+      "from": "2611300600",
+      "to": "2611302200",
       "schedule": null,
       "lower": "1000FT AGL",
-      "upper": "FL105) From:2026-11-29 06:00 Till:2026-11-29 22:00 (",
+      "upper": "FL105) From:2026-11-30 06:00 Till:2026-11-30 22:00 (",
       "description": "NAVIGATION WARNING. MIL FLT WILL TAKE PLACE INTO AN AREA BOUNDED BY 5NM EITHER SIDE OF A STRAIGHT LINE CONNECTING THE FLW POINTS OF COORD: 442332N0274336E-443828N0274613E-451712N0252918E-450952N0272551E 454100N0271200E-463100N0265400E-454100N0271800E-461132N0280706E 451131N0275407E-442332N0274336E FLT WILL BE COOR BTN CIV AND MIL ATC",
       "severity": "orange",
       "shape": {
@@ -362,196 +292,7 @@
           ]
         ]
       }
-    },
-    {
-      "notam": "M7617/26",
-      "from": "2611290600",
-      "to": "2611292000",
-      "schedule": null,
-      "lower": "GND",
-      "upper": "FL105) From:2026-11-29 06:00 Till:2026-11-29 20:00 (",
-      "description": "NAVIGATION WARNING MIL FLT WILL TAKE PLACE INTO AN AREA BOUNDED BY 5NM EITHER SIDE OF A STRAIGHT LINE CONNECTING THE FLW POINT OF COORD: 442100N0282700E-441408N0282306E-441640N0273005E-442146N0272328E 450159N0263522E-451824N0262818E-453517N0262016E-454842N0264553E 453913N0270751E-452920N0272922E-452811N0272938E-453556N0271453E 451829N0273757E-450250N0275033E-444314N0280334E-443511N0275617E 443248N0281248E-442100N0282700E FLT WILL BE COOR BTN CIV AND MIL ATC",
-      "severity": "orange",
-      "shape": {
-        "type": "polygon",
-        "points": [
-          [
-            44.35,
-            28.45
-          ],
-          [
-            44.23555555555556,
-            28.384999999999998
-          ],
-          [
-            44.27777777777778,
-            27.50138888888889
-          ],
-          [
-            44.36277777777778,
-            27.391111111111112
-          ],
-          [
-            45.033055555555556,
-            26.589444444444442
-          ],
-          [
-            45.306666666666665,
-            26.471666666666664
-          ],
-          [
-            45.588055555555556,
-            26.337777777777777
-          ],
-          [
-            45.81166666666666,
-            26.764722222222222
-          ],
-          [
-            45.65361111111111,
-            27.130833333333335
-          ],
-          [
-            45.48888888888889,
-            27.489444444444445
-          ],
-          [
-            45.469722222222224,
-            27.49388888888889
-          ],
-          [
-            45.598888888888894,
-            27.248055555555556
-          ],
-          [
-            45.308055555555555,
-            27.6325
-          ],
-          [
-            45.04722222222222,
-            27.842499999999998
-          ],
-          [
-            44.720555555555556,
-            28.059444444444445
-          ],
-          [
-            44.58638888888889,
-            27.938055555555557
-          ],
-          [
-            44.54666666666667,
-            28.21333333333333
-          ],
-          [
-            44.35,
-            28.45
-          ]
-        ]
-      }
-    },
-    {
-      "notam": "M7616/26",
-      "from": "2611290600",
-      "to": "2611292000",
-      "schedule": null,
-      "lower": "GND",
-      "upper": "FL105) From:2026-11-29 06:00 Till:2026-11-29 20:00 (",
-      "description": "NAVIGATION WARNING MIL FLT WILL TAKE PLACE INTO AN AREA BOUNDED BY 5NM EITHER SIDE OF A STRAIGHT LINE CONNECTING THE FLW POINT OF COORD: 442100N0282700E-443248N0281248E-452948N0263340E-452906N0262616E 462304N0245800E-452948N0263340E-443248N0281248E-442100N0282700E FLT WILL BE COOR BTN CIV AND MIL ATC",
-      "severity": "orange",
-      "shape": {
-        "type": "polygon",
-        "points": [
-          [
-            44.35,
-            28.45
-          ],
-          [
-            44.54666666666667,
-            28.21333333333333
-          ],
-          [
-            45.49666666666667,
-            26.561111111111114
-          ],
-          [
-            45.485,
-            26.43777777777778
-          ],
-          [
-            46.38444444444444,
-            24.966666666666665
-          ],
-          [
-            45.49666666666667,
-            26.561111111111114
-          ],
-          [
-            44.54666666666667,
-            28.21333333333333
-          ],
-          [
-            44.35,
-            28.45
-          ]
-        ]
-      }
-    },
-    {
-      "notam": "M7611/26",
-      "from": "2611290600",
-      "to": "2611291700",
-      "schedule": null,
-      "lower": "GND",
-      "upper": "FL105) From:2026-11-29 06:00 Till:2026-11-29 17:00 (",
-      "description": "NAVIGATION WARNING. MIL FLT WILL TAKE PLACE INTO AN AREA BOUNDED BY 5NM EITHER SIDE OF A STRAIGHT LINE CONNECTING THE FLW POINTS OF COORD: 463015N0235320E-461339N0242314E-453440N0255602E-451300N0265800E 453052N0264117E-451416N0273818E-451300N0265800E-453440N0255602E 461339N0242314E-463015N0235320E FLT WILL BE COOR BTN CIV AND MIL ATC",
-      "severity": "orange",
-      "shape": {
-        "type": "polygon",
-        "points": [
-          [
-            46.50416666666667,
-            23.88888888888889
-          ],
-          [
-            46.2275,
-            24.38722222222222
-          ],
-          [
-            45.57777777777778,
-            25.933888888888887
-          ],
-          [
-            45.21666666666667,
-            26.966666666666665
-          ],
-          [
-            45.51444444444444,
-            26.688055555555557
-          ],
-          [
-            45.23777777777778,
-            27.638333333333332
-          ],
-          [
-            45.21666666666667,
-            26.966666666666665
-          ],
-          [
-            45.57777777777778,
-            25.933888888888887
-          ],
-          [
-            46.2275,
-            24.38722222222222
-          ],
-          [
-            46.50416666666667,
-            23.88888888888889
-          ]
-        ]
-      }
     }
   ],
-  "skippedWithoutExplicitGeometry": 110
+  "skippedWithoutExplicitGeometry": 64
 }
