@@ -1,7 +1,7 @@
 {
   "source": "https://www.meteoromania.ro/wp-json/meteoapi/v2/starea-vremii",
-  "checkedAt": "2026-12-04T07:09:24.730942+00:00",
-  "datasetAt": "2026-12-04T09:00:00+02:00",
+  "checkedAt": "2026-12-04T08:49:33.969446+00:00",
+  "datasetAt": "2026-12-04T10:00:00+02:00",
   "retentionHours": 24,
   "stations": {
     "anm-varful-omu": {
@@ -26,6 +26,13 @@
           "windKmh": 38.5,
           "dir": 0.0,
           "tempC": -7.2,
+          "pressureHpa": 755.1
+        },
+        {
+          "t": 1796371200000,
+          "windKmh": 43.2,
+          "dir": 0.0,
+          "tempC": -8.5,
           "pressureHpa": 755.1
         }
       ]
@@ -53,6 +60,13 @@
           "dir": 247.5,
           "tempC": -5.3,
           "pressureHpa": 974.2
+        },
+        {
+          "t": 1796371200000,
+          "windKmh": 4.7,
+          "dir": 315.0,
+          "tempC": -4.3,
+          "pressureHpa": 974.6
         }
       ]
     },
@@ -79,6 +93,13 @@
           "dir": 315.0,
           "tempC": -3.3,
           "pressureHpa": 970.8
+        },
+        {
+          "t": 1796371200000,
+          "windKmh": 11.5,
+          "dir": 315.0,
+          "tempC": -2.8,
+          "pressureHpa": 970.9
         }
       ]
     },
@@ -105,6 +126,13 @@
           "dir": 45.0,
           "tempC": -0.9,
           "pressureHpa": 975.7
+        },
+        {
+          "t": 1796371200000,
+          "windKmh": 5.0,
+          "dir": 135.0,
+          "tempC": 2.3,
+          "pressureHpa": 976.1
         }
       ]
     },
@@ -131,6 +159,13 @@
           "dir": 315.0,
           "tempC": -1.0,
           "pressureHpa": 949.5
+        },
+        {
+          "t": 1796371200000,
+          "windKmh": 4.0,
+          "dir": 292.5,
+          "tempC": 1.7,
+          "pressureHpa": 950.0
         }
       ]
     },
@@ -157,6 +192,13 @@
           "dir": 292.5,
           "tempC": -3.9,
           "pressureHpa": 984.6
+        },
+        {
+          "t": 1796371200000,
+          "windKmh": 5.8,
+          "dir": 270.0,
+          "tempC": -3.5,
+          "pressureHpa": 984.7
         }
       ]
     },
@@ -183,6 +225,13 @@
           "dir": 45.0,
           "tempC": -6.8,
           "pressureHpa": 872.5
+        },
+        {
+          "t": 1796371200000,
+          "windKmh": 14.0,
+          "dir": 45.0,
+          "tempC": -6.1,
+          "pressureHpa": 872.8
         }
       ]
     },
@@ -209,6 +258,13 @@
           "dir": 292.5,
           "tempC": -3.6,
           "pressureHpa": 951.2
+        },
+        {
+          "t": 1796371200000,
+          "windKmh": 6.1,
+          "dir": 270.0,
+          "tempC": -3.4,
+          "pressureHpa": 951.4
         }
       ]
     },
@@ -235,6 +291,13 @@
           "dir": 337.5,
           "tempC": -7.7,
           "pressureHpa": 827.7
+        },
+        {
+          "t": 1796371200000,
+          "windKmh": 27.4,
+          "dir": 337.5,
+          "tempC": -7.1,
+          "pressureHpa": 828.1
         }
       ]
     },
@@ -261,6 +324,13 @@
           "dir": 202.5,
           "tempC": -5.4,
           "pressureHpa": 972.3
+        },
+        {
+          "t": 1796371200000,
+          "windKmh": 3.6,
+          "dir": 225.0,
+          "tempC": -5.0,
+          "pressureHpa": 972.8
         }
       ]
     },
@@ -287,6 +357,13 @@
           "dir": 0.0,
           "tempC": 3.1,
           "pressureHpa": 997.1
+        },
+        {
+          "t": 1796371200000,
+          "windKmh": 16.2,
+          "dir": 337.5,
+          "tempC": 3.2,
+          "pressureHpa": 997.2
         }
       ]
     },
@@ -313,6 +390,13 @@
           "dir": 337.5,
           "tempC": -9.7,
           "pressureHpa": 841.8
+        },
+        {
+          "t": 1796371200000,
+          "windKmh": 23.0,
+          "dir": 337.5,
+          "tempC": -9.2,
+          "pressureHpa": 842.7
         }
       ]
     },
@@ -339,6 +423,13 @@
           "dir": 270.0,
           "tempC": -4.7,
           "pressureHpa": 904.4
+        },
+        {
+          "t": 1796371200000,
+          "windKmh": 0.7,
+          "dir": 247.5,
+          "tempC": -3.6,
+          "pressureHpa": 904.7
         }
       ]
     },
@@ -365,6 +456,13 @@
           "dir": 112.5,
           "tempC": -4.7,
           "pressureHpa": 972.3
+        },
+        {
+          "t": 1796371200000,
+          "windKmh": 6.5,
+          "dir": 45.0,
+          "tempC": -2.9,
+          "pressureHpa": 972.5
         }
       ]
     },
@@ -391,6 +489,13 @@
           "dir": 337.5,
           "tempC": -2.9,
           "pressureHpa": 856.2
+        },
+        {
+          "t": 1796371200000,
+          "windKmh": 13.0,
+          "dir": 0.0,
+          "tempC": -2.9,
+          "pressureHpa": 856.7
         }
       ]
     },
@@ -417,6 +522,13 @@
           "dir": 270.0,
           "tempC": -4.7,
           "pressureHpa": 966.5
+        },
+        {
+          "t": 1796371200000,
+          "windKmh": 2.5,
+          "dir": 337.5,
+          "tempC": -4.4,
+          "pressureHpa": 966.8
         }
       ]
     }
