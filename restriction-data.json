@@ -1,6 +1,6 @@
 {
   "source": "https://flightplan.romatsa.ro/init/notam/restrictiiro",
-  "checkedAt": "2026-12-04T07:09:22.403225+00:00",
+  "checkedAt": "2026-12-04T15:58:43.916077+00:00",
   "date": "2026-12-04",
   "windowLocal": {
     "from": "12:00",
@@ -9,76 +9,6 @@
   "radiusKm": 75.0,
   "maxAltitude": "FL100",
   "items": [
-    {
-      "notam": "D4206/26",
-      "from": "2612040700",
-      "to": "2612041500",
-      "schedule": null,
-      "lower": "GND",
-      "upper": "2100FT AMSL) From:2026-12-04 06:00 Till:2026-12-04 18:00 (",
-      "description": "DANGER AREA ACTIVATED. FRNG WILL TAKE PLACE INTO THE FLW AREA: 455132N0245756E-455112N0245821E-455106N0245814E-455104N0245720E 455132N0245756E",
-      "severity": "orange",
-      "shape": {
-        "type": "polygon",
-        "points": [
-          [
-            45.85888888888889,
-            24.965555555555554
-          ],
-          [
-            45.85333333333333,
-            24.972499999999997
-          ],
-          [
-            45.85166666666667,
-            24.970555555555553
-          ],
-          [
-            45.85111111111111,
-            24.955555555555556
-          ],
-          [
-            45.85888888888889,
-            24.965555555555554
-          ]
-        ]
-      }
-    },
-    {
-      "notam": "D4197/26",
-      "from": "2612040600",
-      "to": "2612042000",
-      "schedule": null,
-      "lower": "GND",
-      "upper": "8300FT AMSL) From:2026-12-04 06:00 Till:2026-12-04 14:00 (",
-      "description": "DANGER AREA ACTIVATED. FRNG WILL TAKE PLACE INTO THE FLW AREA: 453321N0252813E-453321N0252842E-453502N0253018E-453502N0252807E 453321N0252813E",
-      "severity": "orange",
-      "shape": {
-        "type": "polygon",
-        "points": [
-          [
-            45.55583333333333,
-            25.470277777777778
-          ],
-          [
-            45.55583333333333,
-            25.47833333333333
-          ],
-          [
-            45.58388888888889,
-            25.505
-          ],
-          [
-            45.58388888888889,
-            25.46861111111111
-          ],
-          [
-            45.55583333333333,
-            25.470277777777778
-          ]
-        ]
-      }
-    },
     {
       "notam": "M7789/26",
       "from": "2612040600",
@@ -411,5 +341,5 @@
       }
     }
   ],
-  "skippedWithoutExplicitGeometry": 125
+  "skippedWithoutExplicitGeometry": 92
 }
