@@ -1,6 +1,6 @@
 {
   "source": "https://flightplan.romatsa.ro/init/notam/getnotamlist?twr=LRBV",
-  "checkedAt": "2026-12-04T15:58:42.094616+00:00",
+  "checkedAt": "2026-12-04T23:08:20.942603+00:00",
   "zones": {
     "AZLR1": {
       "notam": "D5229/2026",
