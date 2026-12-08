@@ -1,26 +1,12 @@
 {
   "source": "https://www.meteoromania.ro/wp-json/meteoapi/v2/starea-vremii",
-  "checkedAt": "2026-12-08T08:40:11.623864+00:00",
-  "datasetAt": "2026-12-08T10:00:00+02:00",
+  "checkedAt": "2026-12-08T15:05:09.116336+00:00",
+  "datasetAt": "2026-12-08T17:00:00+02:00",
   "retentionHours": 24,
   "stations": {
     "anm-varful-omu": {
       "name": "VARFUL OMU",
       "history": [
-        {
-          "t": 1796634000000,
-          "windKmh": 50.0,
-          "dir": 0.0,
-          "tempC": -11.0,
-          "pressureHpa": 752.0
-        },
-        {
-          "t": 1796652000000,
-          "windKmh": 46.8,
-          "dir": 22.5,
-          "tempC": -10.9,
-          "pressureHpa": 750.8
-        },
         {
           "t": 1796698800000,
           "windKmh": 36.7,
@@ -34,26 +20,19 @@
           "dir": 315.0,
           "tempC": -10.2,
           "pressureHpa": 748.5
+        },
+        {
+          "t": 1796742000000,
+          "windKmh": 36.4,
+          "dir": 292.5,
+          "tempC": -8.5,
+          "pressureHpa": 743.6
         }
       ]
     },
     "anm-baraolt": {
       "name": "BARAOLT",
       "history": [
-        {
-          "t": 1796634000000,
-          "windKmh": 13.0,
-          "dir": 292.5,
-          "tempC": -5.9,
-          "pressureHpa": 974.5
-        },
-        {
-          "t": 1796652000000,
-          "windKmh": 15.1,
-          "dir": 292.5,
-          "tempC": -4.9,
-          "pressureHpa": 973.3
-        },
         {
           "t": 1796684400000,
           "windKmh": 9.0,
@@ -74,26 +53,19 @@
           "dir": 270.0,
           "tempC": -3.9,
           "pressureHpa": 966.9
+        },
+        {
+          "t": 1796742000000,
+          "windKmh": 10.4,
+          "dir": 292.5,
+          "tempC": -2.6,
+          "pressureHpa": 959.8
         }
       ]
     },
     "anm-brasov-ghimbav": {
       "name": "BRASOV GHIMBAV",
       "history": [
-        {
-          "t": 1796634000000,
-          "windKmh": 13.7,
-          "dir": 292.5,
-          "tempC": -5.1,
-          "pressureHpa": 971.3
-        },
-        {
-          "t": 1796652000000,
-          "windKmh": 18.0,
-          "dir": 337.5,
-          "tempC": -4.3,
-          "pressureHpa": 970.1
-        },
         {
           "t": 1796684400000,
           "windKmh": 10.1,
@@ -114,26 +86,19 @@
           "dir": 315.0,
           "tempC": -4.0,
           "pressureHpa": 963.9
+        },
+        {
+          "t": 1796742000000,
+          "windKmh": 9.4,
+          "dir": 292.5,
+          "tempC": -2.6,
+          "pressureHpa": 956.7
         }
       ]
     },
     "anm-campina": {
       "name": "CAMPINA",
       "history": [
-        {
-          "t": 1796634000000,
-          "windKmh": 4.3,
-          "dir": 225.0,
-          "tempC": -1.3,
-          "pressureHpa": 977.1
-        },
-        {
-          "t": 1796652000000,
-          "windKmh": 4.0,
-          "dir": 157.5,
-          "tempC": -1.3,
-          "pressureHpa": 976.0
-        },
         {
           "t": 1796684400000,
           "windKmh": 1.4,
@@ -154,26 +119,19 @@
           "dir": 270.0,
           "tempC": -0.2,
           "pressureHpa": 969.0
+        },
+        {
+          "t": 1796742000000,
+          "windKmh": 4.3,
+          "dir": 247.5,
+          "tempC": 1.1,
+          "pressureHpa": 962.5
         }
       ]
     },
     "anm-campulung-muscel": {
       "name": "CAMPULUNG MUSCEL",
       "history": [
-        {
-          "t": 1796634000000,
-          "windKmh": 15.1,
-          "dir": 45.0,
-          "tempC": -4.4,
-          "pressureHpa": 950.8
-        },
-        {
-          "t": 1796652000000,
-          "windKmh": 11.2,
-          "dir": 67.5,
-          "tempC": -4.1,
-          "pressureHpa": 950.0
-        },
         {
           "t": 1796684400000,
           "windKmh": 2.2,
@@ -194,26 +152,19 @@
           "dir": 315.0,
           "tempC": -5.3,
           "pressureHpa": 943.6
+        },
+        {
+          "t": 1796742000000,
+          "windKmh": 4.3,
+          "dir": 202.5,
+          "tempC": -1.7,
+          "pressureHpa": 937.4
         }
       ]
     },
     "anm-fagaras": {
       "name": "FAGARAS",
       "history": [
-        {
-          "t": 1796634000000,
-          "windKmh": 12.2,
-          "dir": 270.0,
-          "tempC": -3.8,
-          "pressureHpa": 985.0
-        },
-        {
-          "t": 1796652000000,
-          "windKmh": 10.1,
-          "dir": 315.0,
-          "tempC": -3.0,
-          "pressureHpa": 983.8
-        },
         {
           "t": 1796684400000,
           "windKmh": 5.0,
@@ -234,26 +185,19 @@
           "dir": 247.5,
           "tempC": -3.1,
           "pressureHpa": 977.2
+        },
+        {
+          "t": 1796742000000,
+          "windKmh": 14.0,
+          "dir": 270.0,
+          "tempC": -1.6,
+          "pressureHpa": 970.1
         }
       ]
     },
     "anm-fundata": {
       "name": "FUNDATA",
       "history": [
-        {
-          "t": 1796634000000,
-          "windKmh": 10.8,
-          "dir": 45.0,
-          "tempC": -11.4,
-          "pressureHpa": 871.3
-        },
-        {
-          "t": 1796652000000,
-          "windKmh": 13.3,
-          "dir": 45.0,
-          "tempC": -10.6,
-          "pressureHpa": 870.6
-        },
         {
           "t": 1796684400000,
           "windKmh": 5.8,
@@ -274,26 +218,19 @@
           "dir": 45.0,
           "tempC": -9.2,
           "pressureHpa": 865.3
+        },
+        {
+          "t": 1796742000000,
+          "windKmh": 11.2,
+          "dir": 45.0,
+          "tempC": -8.5,
+          "pressureHpa": 859.7
         }
       ]
     },
     "anm-intorsura-buzaului": {
       "name": "INTORSURA BUZAULUI",
       "history": [
-        {
-          "t": 1796634000000,
-          "windKmh": 18.7,
-          "dir": 315.0,
-          "tempC": -6.3,
-          "pressureHpa": 951.1
-        },
-        {
-          "t": 1796652000000,
-          "windKmh": 15.1,
-          "dir": 315.0,
-          "tempC": -5.8,
-          "pressureHpa": 950.3
-        },
         {
           "t": 1796684400000,
           "windKmh": 11.9,
@@ -314,6 +251,13 @@
           "dir": 337.5,
           "tempC": -5.0,
           "pressureHpa": 944.5
+        },
+        {
+          "t": 1796742000000,
+          "windKmh": 3.6,
+          "dir": 292.5,
+          "tempC": -3.9,
+          "pressureHpa": 937.4
         }
       ]
     },
@@ -321,66 +265,17 @@
       "name": "LACAUTI",
       "history": [
         {
-          "t": 1796551200000,
-          "windKmh": 15.8,
-          "dir": 0.0,
-          "tempC": -11.3,
-          "pressureHpa": 827.2
-        },
-        {
-          "t": 1796565600000,
-          "windKmh": 13.3,
-          "dir": 0.0,
-          "tempC": -12.1,
-          "pressureHpa": 826.8
-        },
-        {
-          "t": 1796594400000,
-          "windKmh": 16.6,
-          "dir": 315.0,
-          "tempC": -13.0,
-          "pressureHpa": 826.9
-        },
-        {
-          "t": 1796605200000,
-          "windKmh": 29.2,
-          "dir": 292.5,
-          "tempC": -13.1,
-          "pressureHpa": 825.8
-        },
-        {
-          "t": 1796612400000,
-          "windKmh": 47.5,
-          "dir": 292.5,
-          "tempC": -13.4,
-          "pressureHpa": 824.7
-        },
-        {
-          "t": 1796634000000,
-          "windKmh": 30.2,
-          "dir": 292.5,
-          "tempC": -13.4,
-          "pressureHpa": 825.6
+          "t": 1796742000000,
+          "windKmh": 48.6,
+          "dir": 270.0,
+          "tempC": -10.4,
+          "pressureHpa": 814.3
         }
       ]
     },
     "anm-odorheiul-secuiesc": {
       "name": "ODORHEIUL SECUIESC",
       "history": [
-        {
-          "t": 1796634000000,
-          "windKmh": 6.1,
-          "dir": 315.0,
-          "tempC": -6.3,
-          "pressureHpa": 972.6
-        },
-        {
-          "t": 1796652000000,
-          "windKmh": 6.8,
-          "dir": 292.5,
-          "tempC": -5.4,
-          "pressureHpa": 971.6
-        },
         {
           "t": 1796684400000,
           "windKmh": 5.0,
@@ -401,26 +296,19 @@
           "dir": 202.5,
           "tempC": -4.5,
           "pressureHpa": 964.7
+        },
+        {
+          "t": 1796742000000,
+          "windKmh": 9.0,
+          "dir": 270.0,
+          "tempC": -3.3,
+          "pressureHpa": 958.0
         }
       ]
     },
     "anm-patarlagele": {
       "name": "PATARLAGELE",
       "history": [
-        {
-          "t": 1796634000000,
-          "windKmh": 11.2,
-          "dir": 337.5,
-          "tempC": -1.0,
-          "pressureHpa": 999.0
-        },
-        {
-          "t": 1796652000000,
-          "windKmh": 15.5,
-          "dir": 337.5,
-          "tempC": -1.2,
-          "pressureHpa": 997.8
-        },
         {
           "t": 1796684400000,
           "windKmh": 9.4,
@@ -441,26 +329,19 @@
           "dir": 337.5,
           "tempC": 0.0,
           "pressureHpa": 990.5
+        },
+        {
+          "t": 1796742000000,
+          "windKmh": 5.0,
+          "dir": 337.5,
+          "tempC": 1.7,
+          "pressureHpa": 983.1
         }
       ]
     },
     "anm-penteleu": {
       "name": "PENTELEU",
       "history": [
-        {
-          "t": 1796634000000,
-          "windKmh": 33.5,
-          "dir": 315.0,
-          "tempC": -12.8,
-          "pressureHpa": 840.5
-        },
-        {
-          "t": 1796652000000,
-          "windKmh": 36.4,
-          "dir": 337.5,
-          "tempC": -12.0,
-          "pressureHpa": 840.0
-        },
         {
           "t": 1796684400000,
           "windKmh": 35.3,
@@ -481,26 +362,19 @@
           "dir": 315.0,
           "tempC": -11.8,
           "pressureHpa": 835.2
+        },
+        {
+          "t": 1796742000000,
+          "windKmh": 38.5,
+          "dir": 292.5,
+          "tempC": -9.0,
+          "pressureHpa": 830.1
         }
       ]
     },
     "anm-predeal": {
       "name": "PREDEAL",
       "history": [
-        {
-          "t": 1796634000000,
-          "windKmh": 7.6,
-          "dir": 292.5,
-          "tempC": -9.4,
-          "pressureHpa": 904.1
-        },
-        {
-          "t": 1796652000000,
-          "windKmh": 6.8,
-          "dir": 292.5,
-          "tempC": -8.7,
-          "pressureHpa": 903.1
-        },
         {
           "t": 1796684400000,
           "windKmh": 10.1,
@@ -521,26 +395,19 @@
           "dir": 270.0,
           "tempC": -7.1,
           "pressureHpa": 897.8
+        },
+        {
+          "t": 1796742000000,
+          "windKmh": 4.3,
+          "dir": 315.0,
+          "tempC": -6.2,
+          "pressureHpa": 891.2
         }
       ]
     },
     "anm-sfantu-gheorghe-munte": {
       "name": "SFANTU GHEORGHE (MUNTE)",
       "history": [
-        {
-          "t": 1796634000000,
-          "windKmh": 8.6,
-          "dir": 337.5,
-          "tempC": -5.0,
-          "pressureHpa": 972.5
-        },
-        {
-          "t": 1796652000000,
-          "windKmh": 6.5,
-          "dir": 315.0,
-          "tempC": -4.3,
-          "pressureHpa": 971.3
-        },
         {
           "t": 1796684400000,
           "windKmh": 8.3,
@@ -561,26 +428,19 @@
           "dir": 202.5,
           "tempC": -3.6,
           "pressureHpa": 965.1
+        },
+        {
+          "t": 1796742000000,
+          "windKmh": 7.2,
+          "dir": 225.0,
+          "tempC": -2.6,
+          "pressureHpa": 957.9
         }
       ]
     },
     "anm-sinaia-1500": {
       "name": "SINAIA 1500",
       "history": [
-        {
-          "t": 1796634000000,
-          "windKmh": 6.1,
-          "dir": 337.5,
-          "tempC": -11.1,
-          "pressureHpa": 854.4
-        },
-        {
-          "t": 1796652000000,
-          "windKmh": 8.6,
-          "dir": 337.5,
-          "tempC": -11.0,
-          "pressureHpa": 853.8
-        },
         {
           "t": 1796684400000,
           "windKmh": 7.9,
@@ -601,26 +461,19 @@
           "dir": 0.0,
           "tempC": -9.6,
           "pressureHpa": 848.9
+        },
+        {
+          "t": 1796742000000,
+          "windKmh": 1.8,
+          "dir": 0.0,
+          "tempC": -6.7,
+          "pressureHpa": 843.9
         }
       ]
     },
     "anm-targu-secuiesc": {
       "name": "TARGU SECUIESC",
       "history": [
-        {
-          "t": 1796634000000,
-          "windKmh": 11.9,
-          "dir": 292.5,
-          "tempC": -5.3,
-          "pressureHpa": 966.4
-        },
-        {
-          "t": 1796652000000,
-          "windKmh": 2.5,
-          "dir": 0.0,
-          "tempC": -4.6,
-          "pressureHpa": 965.3
-        },
         {
           "t": 1796684400000,
           "windKmh": 11.5,
@@ -641,6 +494,13 @@
           "dir": 247.5,
           "tempC": -4.0,
           "pressureHpa": 959.2
+        },
+        {
+          "t": 1796742000000,
+          "windKmh": 21.2,
+          "dir": 180.0,
+          "tempC": -3.5,
+          "pressureHpa": 951.9
         }
       ]
     }
