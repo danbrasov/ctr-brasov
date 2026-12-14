@@ -1,7 +1,7 @@
 {
   "source": "https://flightplan.romatsa.ro/init/notam/restrictiiro",
-  "checkedAt": "2026-12-13T01:00:41.669938+00:00",
-  "date": "2026-12-13",
+  "checkedAt": "2026-12-14T05:12:24.584302+00:00",
+  "date": "2026-12-14",
   "windowLocal": {
     "from": "12:00",
     "to": "16:33"
@@ -9,5 +9,5 @@
   "radiusKm": 75.0,
   "maxAltitude": "FL100",
   "items": [],
-  "skippedWithoutExplicitGeometry": 43
+  "skippedWithoutExplicitGeometry": 53
 }
