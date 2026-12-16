@@ -1,7 +1,7 @@
 {
   "source": "https://flightplan.romatsa.ro/init/notam/restrictiiro",
-  "checkedAt": "2026-12-15T16:23:55.845449+00:00",
-  "date": "2026-12-15",
+  "checkedAt": "2026-12-16T07:44:43.899881+00:00",
+  "date": "2026-12-16",
   "windowLocal": {
     "from": "12:00",
     "to": "16:34"
@@ -10,12 +10,30 @@
   "maxAltitude": "FL100",
   "items": [
     {
-      "notam": "M8010/26",
-      "from": "2612150600",
-      "to": "2612152200",
+      "notam": "D5982/26",
+      "from": "2612160630",
+      "to": "2612161600",
+      "schedule": null,
+      "lower": "GND",
+      "upper": "10700FT AMSL) From:2026-12-16 05:30 Till:2026-12-16 13:30 (",
+      "description": "DANGER AREA ACTIVATED. DEMOLITION OF EXPPLOSIVES WILL TAKE PLACE INTO A CIRCLE CENTERED ON POINT OF COORD 460408N0261802E WITH 1NM RADIUS",
+      "severity": "orange",
+      "shape": {
+        "type": "circle",
+        "center": [
+          46.06888888888889,
+          26.300555555555555
+        ],
+        "radiusKm": 1.852
+      }
+    },
+    {
+      "notam": "M8027/26",
+      "from": "2612160600",
+      "to": "2612162200",
       "schedule": null,
       "lower": "300FT AGL",
-      "upper": "2000FT AGL) From:2026-12-15 06:00 Till:2026-12-15 22:00 (",
+      "upper": "2000FT AGL) From:2026-12-16 06:00 Till:2026-12-16 22:00 (",
       "description": "NAVIGATION WARNING. MIL FLT WILL TAKE PLACE INTO AN AREA BOUNDED BY 5NM EITHER SIDE OF A STRAIGHT LINE CONNECTING THE FLW POINTS OF COORD: 442332N0274336E-442146N0272328E-450200N0263522E-453535N0262054E 454842N0264553E-452920N0272912E-443512N0275617E-442332N0274336E FLT WILL BE COOR BTN CIV AND MIL ATC",
       "severity": "orange",
       "shape": {
@@ -57,12 +75,12 @@
       }
     },
     {
-      "notam": "M8009/26",
-      "from": "2612150600",
-      "to": "2612152200",
+      "notam": "M8026/26",
+      "from": "2612160600",
+      "to": "2612162200",
       "schedule": null,
       "lower": "1500FT AGL",
-      "upper": "FL105) From:2026-12-15 06:00 Till:2026-12-15 22:00 (",
+      "upper": "FL105) From:2026-12-16 06:00 Till:2026-12-16 22:00 (",
       "description": "NAVIGATION WARNING. MIL FLT WILL TAKE PLACE INTO AN AREA BOUNDED BY 5NM EITHER SIDE OF A STRAIGHT LINE CONNECTING THE FLW POINTS OF COORD: 442332N0274336E-443828N0274613E-444821N0274110E-445734N0270900E 445804N0264843E-451400N0262927E-451426N0262207E-452900N0261517E 454000N0260100E-455123N0260816E-452928N0260711E-460213N0260331E 460408N0261802E-455123N0260816E-454000N0260100E-452900N0261517E 451426N0262207E-451400N0262927E-445804N0264843E-445734N0270900E 444821N0274110E-440919N0273125E-442332N0274336E FLT WILL BE COOR BTN CIV AND MIL ATC",
       "severity": "orange",
       "shape": {
@@ -164,12 +182,12 @@
       }
     },
     {
-      "notam": "M8007/26",
-      "from": "2612150600",
-      "to": "2612152200",
+      "notam": "M8024/26",
+      "from": "2612160600",
+      "to": "2612162200",
       "schedule": null,
       "lower": "500FT AGL",
-      "upper": "FL105) From:2026-12-15 06:00 Till:2026-12-15 22:00 (",
+      "upper": "FL105) From:2026-12-16 06:00 Till:2026-12-16 22:00 (",
       "description": "NAVIGATION WARNING. MIL FLT WILL TAKE PLACE INTO AN AREA BOUNDED BY 5NM EITHER SIDE OF A STRAIGHT LINE CONNECTING THE FLW POINTS OF COORD: 442332N0274336E-443828N0274613E-451300N0265800E-453440N0255602E 460943N0242117E-463015N0235320E-471454N0215135E-463015N0235320E 462304N0245800E-460500N0252200E-460943N0242117E-453440N0255602E 451300N0265800E-443828N0274613E-442332N0274336E FLT WILL BE COOR BTN CIV AND MIL ATC",
       "severity": "orange",
       "shape": {
@@ -239,12 +257,12 @@
       }
     },
     {
-      "notam": "M8006/26",
-      "from": "2612150600",
-      "to": "2612152200",
+      "notam": "M8023/26",
+      "from": "2612160600",
+      "to": "2612162200",
       "schedule": null,
       "lower": "1000FT AGL",
-      "upper": "FL105) From:2026-12-15 06:00 Till:2026-12-15 22:00 (",
+      "upper": "FL105) From:2026-12-16 06:00 Till:2026-12-16 22:00 (",
       "description": "NAVIGATION WARNING. MIL FLT WILL TAKE PLACE INTO AN AREA BOUNDED BY 5NM EITHER SIDE OF A STRAIGHT LINE CONNECTING THE FLW POINTS OF COORD: 442332N0274336E-443828N0274613E-451712N0252918E-450952N0272551E 454100N0271200E-463100N0265400E-454100N0271800E-461132N0280706E 451131N0275407E-442332N0274336E FLT WILL BE COOR BTN CIV AND MIL ATC",
       "severity": "orange",
       "shape": {
@@ -292,62 +310,7 @@
           ]
         ]
       }
-    },
-    {
-      "notam": "M7993/26",
-      "from": "2612151000",
-      "to": "2612152000",
-      "schedule": null,
-      "lower": "GND",
-      "upper": "FL105) From:2026-12-15 10:00 Till:2026-12-15 20:00 (",
-      "description": "NAVIGATION WARNING. MIL FLT WILL TAKE PLACE INTO AN AREA BOUNDED BY 5NM EITHER SIDE OF A STRAIGHT LINE CONNECTING THE FLW POINTS OF COORD: 463015N0235320E-461339N0242314E-453440N0255602E-451300N0265800E 453052N0264117E-451416N0273818E-451300N0265800E-453440N0255602E 461339N0242314E-463015N0235320E FLT WILL BE COOR BTN CIV AND MIL ATC",
-      "severity": "orange",
-      "shape": {
-        "type": "polygon",
-        "points": [
-          [
-            46.50416666666667,
-            23.88888888888889
-          ],
-          [
-            46.2275,
-            24.38722222222222
-          ],
-          [
-            45.57777777777778,
-            25.933888888888887
-          ],
-          [
-            45.21666666666667,
-            26.966666666666665
-          ],
-          [
-            45.51444444444444,
-            26.688055555555557
-          ],
-          [
-            45.23777777777778,
-            27.638333333333332
-          ],
-          [
-            45.21666666666667,
-            26.966666666666665
-          ],
-          [
-            45.57777777777778,
-            25.933888888888887
-          ],
-          [
-            46.2275,
-            24.38722222222222
-          ],
-          [
-            46.50416666666667,
-            23.88888888888889
-          ]
-        ]
-      }
     }
   ],
-  "skippedWithoutExplicitGeometry": 119
+  "skippedWithoutExplicitGeometry": 115
 }
