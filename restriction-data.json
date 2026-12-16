@@ -1,6 +1,6 @@
 {
   "source": "https://flightplan.romatsa.ro/init/notam/restrictiiro",
-  "checkedAt": "2026-12-16T07:44:43.899881+00:00",
+  "checkedAt": "2026-12-16T18:26:51.934651+00:00",
   "date": "2026-12-16",
   "windowLocal": {
     "from": "12:00",
@@ -10,21 +10,78 @@
   "maxAltitude": "FL100",
   "items": [
     {
-      "notam": "D5982/26",
-      "from": "2612160630",
-      "to": "2612161600",
+      "notam": "M8029/26",
+      "from": "2612160945",
+      "to": "2612162359",
       "schedule": null,
-      "lower": "GND",
-      "upper": "10700FT AMSL) From:2026-12-16 05:30 Till:2026-12-16 13:30 (",
-      "description": "DANGER AREA ACTIVATED. DEMOLITION OF EXPPLOSIVES WILL TAKE PLACE INTO A CIRCLE CENTERED ON POINT OF COORD 460408N0261802E WITH 1NM RADIUS",
+      "lower": "1000FT AGL",
+      "upper": "FL105) From:2026-12-16 06:00 Till:2026-12-16 22:00 (",
+      "description": "NAVIGATION WARNING. MIL FLT WILL TAKE PLACE INTO AN AREA BOUNDED BY 5NM EITHER SIDE OF A STRAIGHT LINE CONNECTING THE FLW POINTS OF COORD: 451300N0265800E-450800N0263700E-451100N0253900E-450700N0244700E 442600N0242200E-441900N0235300E-441313N0231115E-441231N0225522E 441900N0235300E-440705N0244044E-445100N0245200E-450700N0244700E 451100N0253900E-450800N0263700E-451300N0265800E FLT WILL BE COOR BTN CIV AND MIL ATC",
       "severity": "orange",
       "shape": {
-        "type": "circle",
-        "center": [
-          46.06888888888889,
-          26.300555555555555
-        ],
-        "radiusKm": 1.852
+        "type": "polygon",
+        "points": [
+          [
+            45.21666666666667,
+            26.966666666666665
+          ],
+          [
+            45.13333333333333,
+            26.616666666666667
+          ],
+          [
+            45.18333333333333,
+            25.65
+          ],
+          [
+            45.11666666666667,
+            24.783333333333335
+          ],
+          [
+            44.43333333333333,
+            24.366666666666667
+          ],
+          [
+            44.31666666666667,
+            23.883333333333333
+          ],
+          [
+            44.22027777777778,
+            23.1875
+          ],
+          [
+            44.20861111111111,
+            22.922777777777778
+          ],
+          [
+            44.31666666666667,
+            23.883333333333333
+          ],
+          [
+            44.11805555555556,
+            24.67888888888889
+          ],
+          [
+            44.85,
+            24.866666666666667
+          ],
+          [
+            45.11666666666667,
+            24.783333333333335
+          ],
+          [
+            45.18333333333333,
+            25.65
+          ],
+          [
+            45.13333333333333,
+            26.616666666666667
+          ],
+          [
+            45.21666666666667,
+            26.966666666666665
+          ]
+        ]
       }
     },
     {
@@ -312,5 +369,5 @@
       }
     }
   ],
-  "skippedWithoutExplicitGeometry": 115
+  "skippedWithoutExplicitGeometry": 88
 }
