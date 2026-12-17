@@ -1,6 +1,6 @@
 {
   "source": "https://flightplan.romatsa.ro/init/notam/restrictiiro",
-  "checkedAt": "2026-12-17T06:33:39.937920+00:00",
+  "checkedAt": "2026-12-17T13:44:36.943388+00:00",
   "date": "2026-12-17",
   "windowLocal": {
     "from": "12:00",
@@ -10,21 +10,73 @@
   "maxAltitude": "FL100",
   "items": [
     {
-      "notam": "D6115/26",
-      "from": "2612170600",
-      "to": "2612171600",
+      "notam": "D6851/26",
+      "from": "2612170800",
+      "to": "2612171500",
       "schedule": null,
       "lower": "GND",
-      "upper": "10700FT AMSL) From:2026-12-17 06:30 Till:2026-12-17 13:30 (",
-      "description": "DANGER AREA ACTIVATED. FRNG WILL TAKE PLACE INTO A CIRCLE CENTERED ON POINT OF COORD 460408N0261802E WITH 1NM RADIUS",
+      "upper": "FL060) From:2026-12-17 08:00 Till:2026-12-17 15:00 (",
+      "description": "NAVIGATION WARNING. GLD FLT WILL TAKE PLACE INTO THE FLW AREA: 453843N0253754E-454233N0254914E-453953N0255514E-453221N0254805E 453843N0253754E",
       "severity": "orange",
       "shape": {
-        "type": "circle",
-        "center": [
-          46.06888888888889,
-          26.300555555555555
-        ],
-        "radiusKm": 1.852
+        "type": "polygon",
+        "points": [
+          [
+            45.64527777777778,
+            25.631666666666668
+          ],
+          [
+            45.70916666666667,
+            25.820555555555554
+          ],
+          [
+            45.664722222222224,
+            25.920555555555556
+          ],
+          [
+            45.53916666666667,
+            25.80138888888889
+          ],
+          [
+            45.64527777777778,
+            25.631666666666668
+          ]
+        ]
+      }
+    },
+    {
+      "notam": "D6850/26",
+      "from": "2612170800",
+      "to": "2612171500",
+      "schedule": null,
+      "lower": "GND",
+      "upper": "FL090) From:2026-12-17 08:00 Till:2026-12-17 14:00 (",
+      "description": "NAVIGATION WARNING. GLD FLT WILL TAKE PLACE INTO THE FLW AREA: 452037N0253658E-452736N0252223E-453843N0253754E-453221N0254805E 452037N0253658E",
+      "severity": "orange",
+      "shape": {
+        "type": "polygon",
+        "points": [
+          [
+            45.343611111111116,
+            25.616111111111113
+          ],
+          [
+            45.46,
+            25.373055555555556
+          ],
+          [
+            45.64527777777778,
+            25.631666666666668
+          ],
+          [
+            45.53916666666667,
+            25.80138888888889
+          ],
+          [
+            45.343611111111116,
+            25.616111111111113
+          ]
+        ]
       }
     },
     {
@@ -560,5 +612,5 @@
       }
     }
   ],
-  "skippedWithoutExplicitGeometry": 117
+  "skippedWithoutExplicitGeometry": 139
 }
