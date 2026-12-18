@@ -1,6 +1,6 @@
 {
   "source": "https://flightplan.romatsa.ro/init/notam/restrictiiro",
-  "checkedAt": "2026-12-18T07:21:14.745012+00:00",
+  "checkedAt": "2026-12-18T14:11:27.609445+00:00",
   "date": "2026-12-18",
   "windowLocal": {
     "from": "12:00",
@@ -10,21 +10,91 @@
   "maxAltitude": "FL100",
   "items": [
     {
-      "notam": "D6983/26",
-      "from": "2612180600",
-      "to": "2612181400",
+      "notam": "D7080/26",
+      "from": "2612181300",
+      "to": "2612182000",
       "schedule": null,
       "lower": "GND",
-      "upper": "3900FT AMSL) From:2026-12-18 06:00 Till:2026-12-18 15:00 (",
-      "description": "NAVIGATION WARNING. UNMANNED ACFT FLT WILL TAKE PLACE INTO A CIRCLE CENTERED ON POINT OF COORD 462226N0254448EE WITH 3NM RADIUS",
+      "upper": "2600FT AMSL) From:2026-12-18 00:00 Till:2026-12-18 23:59 (",
+      "description": "NAVIGATION WARNING. UNMANNED ACFT FLT WILL TAKE PLACE INTO A CIRCLE CENTERED ON POINT OF COORD 452659N0260002E WITH 1NM RADIUS",
       "severity": "orange",
       "shape": {
         "type": "circle",
         "center": [
-          46.37388888888889,
-          25.746666666666666
+          45.44972222222222,
+          26.000555555555554
         ],
-        "radiusKm": 5.556
+        "radiusKm": 1.852
+      }
+    },
+    {
+      "notam": "D6972/26",
+      "from": "2612180800",
+      "to": "2612181500",
+      "schedule": null,
+      "lower": "GND",
+      "upper": "FL060) From:2026-12-18 08:00 Till:2026-12-18 15:00 (",
+      "description": "NAVIGATION WARNING. GLD FLT WILL TAKE PLACE INTO THE FLW AREA: 453843N0253754E-454233N0254914E-453953N0255514E-453221N0254805E 453843N0253754E",
+      "severity": "orange",
+      "shape": {
+        "type": "polygon",
+        "points": [
+          [
+            45.64527777777778,
+            25.631666666666668
+          ],
+          [
+            45.70916666666667,
+            25.820555555555554
+          ],
+          [
+            45.664722222222224,
+            25.920555555555556
+          ],
+          [
+            45.53916666666667,
+            25.80138888888889
+          ],
+          [
+            45.64527777777778,
+            25.631666666666668
+          ]
+        ]
+      }
+    },
+    {
+      "notam": "D6971/26",
+      "from": "2612180800",
+      "to": "2612181500",
+      "schedule": null,
+      "lower": "GND",
+      "upper": "FL090) From:2026-12-18 10:00 Till:2026-12-18 14:30 (",
+      "description": "NAVIGATION WARNING. GLD FLT WILL TAKE PLACE INTO THE FLW AREA: 452037N0253658E-452736N0252223E-453843N0253754E-453221N0254805E 452037N0253658E",
+      "severity": "orange",
+      "shape": {
+        "type": "polygon",
+        "points": [
+          [
+            45.343611111111116,
+            25.616111111111113
+          ],
+          [
+            45.46,
+            25.373055555555556
+          ],
+          [
+            45.64527777777778,
+            25.631666666666668
+          ],
+          [
+            45.53916666666667,
+            25.80138888888889
+          ],
+          [
+            45.343611111111116,
+            25.616111111111113
+          ]
+        ]
       }
     },
     {
@@ -33,7 +103,7 @@
       "to": "2612182000",
       "schedule": null,
       "lower": "GND",
-      "upper": "10700FT AMSL) From:2026-12-18 07:00 Till:2026-12-18 14:00 (",
+      "upper": "10700FT AMSL) From:2026-12-18 06:00 Till:2026-12-18 21:00 (",
       "description": "DANGER AREA ACTIVATED. FRNG WILL TAKE PLACE INTO A CIRCLE CENTERED ON POINT OF COORD 460408N0261802E WITH 1NM RADIUS",
       "severity": "orange",
       "shape": {
@@ -405,5 +475,5 @@
       }
     }
   ],
-  "skippedWithoutExplicitGeometry": 102
+  "skippedWithoutExplicitGeometry": 105
 }
