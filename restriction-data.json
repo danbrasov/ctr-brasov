@@ -1,6 +1,6 @@
 {
   "source": "https://flightplan.romatsa.ro/init/notam/restrictiiro",
-  "checkedAt": "2026-12-20T08:27:10.190508+00:00",
+  "checkedAt": "2026-12-20T14:46:02.846802+00:00",
   "date": "2026-12-20",
   "windowLocal": {
     "from": "12:00",
@@ -439,5 +439,5 @@
       }
     }
   ],
-  "skippedWithoutExplicitGeometry": 80
+  "skippedWithoutExplicitGeometry": 77
 }
