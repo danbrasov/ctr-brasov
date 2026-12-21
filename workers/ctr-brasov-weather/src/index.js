@@ -417,12 +417,13 @@ async function cleanupOldWeather(env) {
     .run();
 }
 
-// Romanian airports with verified METAR observations (AWC); LRBV remains on its existing feed.
+// Romanian airports with verified METAR observations (AWC), including an official LRBV fallback.
 const METAR_AIRPORTS = {
   LRAR:["Arad",46.176,21.264,102],
   LRBC:["Bacău",46.522,26.910,183],
   LRBM:["Baia Mare",47.658,23.470,180],
   LRBS:["București–Băneasa",44.511,26.078,91],
+  LRBV:["Brașov–Ghimbav",45.706,25.524,538],
   LRCK:["Constanța–Mihail Kogălniceanu",44.362,28.488,108],
   LRCL:["Cluj-Napoca",46.783,23.676,313],
   LRCV:["Craiova",44.310,23.867,192],

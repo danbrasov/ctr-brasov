@@ -120,7 +120,7 @@ const ANM_STALE_MS=150*60*1000;
 const WIND_INTERVAL={anm:60,metar:30,pg:15};
 const WIND_STALE={anm:150,metar:90,pg:60};
 const AIRPORT_ANM_DUPLICATES={
- LRBC:'anm-bacau',LRBM:'anm-baia-mare',LRBS:'anm-bucuresti-baneasa',
+ LRBC:'anm-bacau',LRBM:'anm-baia-mare',LRBS:'anm-bucuresti-baneasa',LRBV:'anm-brasov-ghimbav',
  LRCV:'anm-craiova',LRIA:'anm-iasi',LROD:'anm-oradea',LRSB:'anm-sibiu',LRSM:'anm-satu-mare'
 };
 const ANM_ELEVATIONS={
@@ -262,7 +262,7 @@ function drawWeather(){
  if(!weatherVisible||!weatherData?.station||!weatherData?.current)return;
  const s=weatherData.station,w=weatherData.current;
  if(anmNum(s.lat)===null||anmNum(s.lon)===null)return;
- if(!airportWindPreferred()&&ghimbavFallback())return;
+ if(!airportWindPreferred()&&(ghimbavFallback()||airportStations.some(a=>a.id==='LRBV')))return;
  const m=L.marker([+s.lat,+s.lon],{icon:weatherIcon(w.dir,w.windKmh,!airportWindPreferred(),anmHistoryTime(w),WIND_INTERVAL.metar),zIndexOffset:900}).addTo(airFullMap);
  m.on('click',()=>{if(selectedWeather){clearSelectedWeather();return}clearSelectedAircraft();selectedAnmStation=null;selectedPgStation=null;selectedAirportStation=null;selectedAzlr=null;selectedWeather=true;showWeatherInfo()});
  airWeatherLayers.push(m);
@@ -273,7 +273,7 @@ async function loadWeather(){
   if(!r.ok)throw Error('HTTP '+r.status);
   const d=await r.json();if(!d?.ok)throw Error(d?.error||'meteo');
   weatherData=d;updateWeatherButtonTitle();
-  if(airFullMap&&document.getElementById('airmapfull')?.style.display==='block'){drawWeather();drawAnmWeather();if(selectedWeather){if(airportWindPreferred()||!ghimbavFallback())showWeatherInfo();else clearSelectedWeather()}if(selectedAnmStation&&airportWindPreferred()&&isGhimbav(anmStations.find(s=>s.id===selectedAnmStation)||{}))clearSelectedAnm()}
+  if(airFullMap&&document.getElementById('airmapfull')?.style.display==='block'){drawWeather();drawAnmWeather();drawAirportWeather();if(selectedWeather){if(airportWindPreferred()||(!ghimbavFallback()&&!airportStations.some(a=>a.id==='LRBV')))showWeatherInfo();else clearSelectedWeather()}if(selectedAirportStation==='LRBV'&&airportWindPreferred())clearSelectedAirport();if(selectedAnmStation&&airportWindPreferred()&&isGhimbav(anmStations.find(s=>s.id===selectedAnmStation)||{}))clearSelectedAnm()}
  }catch(e){console.warn('Meteo LRBV indisponibil',e)}
 }
 
@@ -361,7 +361,14 @@ function anmNum(v){if(v===null||v===undefined||v===''||v==='-')return null;const
 function anmFresh(t){return Number.isFinite(t)&&Date.now()-t<=ANM_STALE_MS&&t<=Date.now()+5*60000}
 function anmOffline(s){return sourceWindOffline(s.observedAt,s.windKmh,'anm')}
 function isGhimbav(s){return String(s.id||'')==='anm-brasov-ghimbav'||/BRASOV[\s-]+GHIMBAV/i.test(String(s.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,''))}
-function airportWindPreferred(){const w=weatherData?.current,s=weatherData?.station;return !!(w&&s&&anmNum(s.lat)!==null&&anmNum(s.lon)!==null&&anmNum(w.windKmh)!==null&&anmNum(w.windKmh)>=0&&!sourceWindOffline(anmHistoryTime(w),w.windKmh,'metar'))}
+function airportWindPreferred(){
+ const w=weatherData?.current,s=weatherData?.station;
+ const legacy=!!(w&&s&&anmNum(s.lat)!==null&&anmNum(s.lon)!==null&&!sourceWindOffline(anmHistoryTime(w),w.windKmh,'metar'));
+ if(!legacy)return false;
+ const awc=airportStations.find(a=>a.id==='LRBV');
+ // Prefer the newest valid METAR, keeping the existing dedicated feed on equal time.
+ return !awc||airportIsOffline(awc)||anmHistoryTime(w)>=anmHistoryTime(awc.current);
+}
 function ghimbavFallback(){return anmStations.find(s=>isGhimbav(s)&&s.lat!==null&&s.lon!==null)}
 function showAnmInfo(s){
  const box=document.getElementById('aircraftinfobox');if(!box||!s)return;
@@ -457,9 +464,11 @@ function airportHasAnmFallback(a){
  const id=AIRPORT_ANM_DUPLICATES[a.id];
  return !!(id&&anmStations.some(s=>s.id===id&&Number.isFinite(s.lat)&&Number.isFinite(s.lon)));
 }
+function airportMarkerHidden(a){return (a.id==='LRBV'&&airportWindPreferred())||(airportIsOffline(a)&&airportHasAnmFallback(a))}
 function updateWeatherButtonTitle(){
  const b=document.getElementById('meteobtn');
- if(b)b.title='ANM România: '+anmStations.length+' stații · METAR: '+(airportStations.length+(weatherData?.current?1:0))+' aeroporturi';
+ const ids=new Set(airportStations.map(a=>a.id));if(weatherData?.current)ids.add('LRBV');
+ if(b)b.title='ANM România: '+anmStations.length+' stații · METAR: '+ids.size+' aeroporturi';
 }
 function clearSelectedAirport(){
  selectedAirportStation=null;
@@ -486,7 +495,7 @@ function drawAirportWeather(){
  for(const a of airportStations){
   if(!Number.isFinite(a.lat)||!Number.isFinite(a.lon))continue;
   const offline=airportIsOffline(a);
-  if(offline&&airportHasAnmFallback(a))continue;
+  if(airportMarkerHidden(a))continue;
   const w=a.current||{};
   const m=L.marker([a.lat,a.lon],{icon:weatherIcon(w.dir,w.windKmh,offline,anmHistoryTime(w),WIND_INTERVAL.metar),zIndexOffset:895,title:a.id+' · '+a.name}).addTo(airFullMap);
   m.on('click',()=>{if(selectedAirportStation===a.id){clearSelectedAirport();return}clearSelectedAircraft();selectedWeather=false;selectedAnmStation=null;selectedPgStation=null;selectedAzlr=null;selectedAirportStation=a.id;showAirportInfo(a)});
@@ -498,22 +507,23 @@ async function loadAirportWeather(){
   let d=null;
   try{
    const r=await fetch('https://ctr-brasov-weather.danbrasov77.workers.dev/airports-test',{cache:'no-store',signal:AbortSignal.timeout(8000)});
-   if(r.ok){const x=await r.json();if(x?.ok&&Array.isArray(x.stations)&&x.stations.length===16)d=x}
+   if(r.ok){const x=await r.json();if(x?.ok&&Array.isArray(x.stations)&&x.stations.length===17)d=x}
   }catch(e){console.warn('Worker METAR indisponibil',e)}
   if(!d&&!airportStations.length){
    // Static real observations only during first Worker rollout; never redate them.
    const r=await fetch('./airport-metars-test.json',{cache:'no-store'});
-   if(r.ok){const x=await r.json();if(x?.ok&&Array.isArray(x.stations)&&x.stations.length===16)d=x}
+   if(r.ok){const x=await r.json();if(x?.ok&&Array.isArray(x.stations)&&x.stations.length===17)d=x}
   }
   if(!d)return;
   airportStations=d.stations.map(a=>({...a,lat:anmNum(a.lat),lon:anmNum(a.lon),elevationM:anmNum(a.elevationM)}));
   updateWeatherButtonTitle();
   if(airFullMap&&document.getElementById('airmapfull')?.style.display==='block'){
-   drawAnmWeather();drawAirportWeather();
+   drawAnmWeather();drawWeather();drawAirportWeather();
+   if(selectedWeather&&!airportWindPreferred()&&airportStations.some(a=>a.id==='LRBV'))clearSelectedWeather();
    if(selectedAnmStation&&airportDuplicatePreferred(selectedAnmStation))clearSelectedAnm();
    if(selectedAirportStation){
     const a=airportStations.find(x=>x.id===selectedAirportStation);
-    if(a&&!(airportIsOffline(a)&&airportHasAnmFallback(a)))showAirportInfo(a);else clearSelectedAirport();
+    if(a&&!airportMarkerHidden(a))showAirportInfo(a);else clearSelectedAirport();
    }
   }
  }catch(e){console.warn('METAR aeroporturi indisponibil',e)}
@@ -522,7 +532,7 @@ function refreshWindAge(){
  if(!airFullMap||!weatherVisible||document.getElementById('airmapfull')?.style.display!=='block')return;
  drawWeather();drawAnmWeather();drawPgWeather();drawAirportWeather();
  if(selectedWeather){
-  if(!airportWindPreferred()&&ghimbavFallback())clearSelectedWeather();else showWeatherInfo();
+  if(!airportWindPreferred()&&(ghimbavFallback()||airportStations.some(a=>a.id==='LRBV')))clearSelectedWeather();else showWeatherInfo();
  }else if(selectedAnmStation){
   const a=anmStations.find(s=>s.id===selectedAnmStation);
   if(a&&!(isGhimbav(a)&&airportWindPreferred())&&!airportDuplicatePreferred(a.id))showAnmInfo(a);else clearSelectedAnm();
@@ -530,7 +540,7 @@ function refreshWindAge(){
   const a=pgStations.find(s=>s.id===selectedPgStation);if(a)showPgInfo(a);
  }else if(selectedAirportStation){
   const a=airportStations.find(s=>s.id===selectedAirportStation);
-  if(a&&!(airportIsOffline(a)&&airportHasAnmFallback(a)))showAirportInfo(a);else clearSelectedAirport();
+  if(a&&!airportMarkerHidden(a))showAirportInfo(a);else clearSelectedAirport();
  }
 }
 
