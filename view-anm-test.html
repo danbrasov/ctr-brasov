@@ -202,11 +202,12 @@ function windAgeMinutes(t,now=Date.now()){
 function windNumberColor(t,interval=60,offline=false,now=Date.now()){
  const age=windAgeMinutes(t,now);
  if(offline||!Number.isFinite(age))return '#9ca3af';
- // Dark for recent measurements, increasingly grey with absolute age.
- // An overdue report fades a little faster for its own reporting interval.
- const progress=Math.min(1,age/75);
+ // Strong contrast between newly observed and half-hour-old wind values.
+ // Continue fading at a slower rate after 30 minutes; overdue sources fade additionally.
+ const progress=Math.min(1,age/30);
+ const tail=Math.min(1,Math.max(0,age-30)/60);
  const overdue=Math.min(1,Math.max(0,age-interval)/interval);
- const gray=Math.min(155,Math.round(18+132*progress+14*overdue));
+ const gray=Math.min(196,Math.round(18+140*progress+32*tail+6*overdue));
  return 'rgb('+gray+','+gray+','+gray+')';
 }
 function windAgeText(t){
