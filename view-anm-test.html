@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#f3f4f6"><title>CTR Brașov - Test ANM național</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>:root{--g:#159447;--r:#d9363e;--m:#6b7280;--b:#2563eb}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{touch-action:manipulation}body{margin:0;background:#f3f4f6;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding:10px 14px 14px;color:#111}.w{max-width:560px;margin:auto}h1{text-align:center;margin:4px 0 0;font-size:27px}.sub{text-align:center;color:var(--m);font-size:13px;margin:2px 0 10px}.test{text-align:center;color:#b45309;font-size:11px;font-weight:800;margin:-5px 0 8px}.sec{margin:9px 4px 4px;font-size:12px;font-weight:800;color:var(--m);text-transform:uppercase}.z{background:#fff;border-radius:14px;padding:9px 12px;margin:6px 0;display:flex;align-items:center;justify-content:space-between;min-height:52px;box-shadow:0 1px 4px #0001}.left{min-width:0}.zoneline{display:flex;align-items:baseline;gap:8px}.n{font-size:18px;font-weight:800}.notam{font-size:12.1px;color:var(--b);font-weight:800;margin-top:3px;white-space:nowrap}.notam-number{font-size:1.2em}.notam.none{color:var(--m)}.notamlimit{font-size:11px;color:var(--m);font-weight:800}.livecount{font-size:11px;color:#159447;font-weight:900;margin-left:4px}.s{min-width:132px;border:0;border-radius:11px;padding:9px 10px;color:#fff;font-weight:900;font-size:14px;cursor:pointer;touch-action:manipulation;user-select:none}.open{background:var(--g)}.closed{background:var(--r)}.info{background:#fff;border-radius:14px;padding:10px 12px;margin-top:9px;text-align:center}.sun{font-size:19px;font-weight:900}.date,.updated,.note{color:var(--m);font-size:12px;margin-top:4px}.notamupdated{color:var(--m);font-size:9px;margin-top:4px}.restriction-alert{display:none;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:12px;padding:8px 11px;margin:7px 0 3px;font-size:11px;font-weight:900;box-shadow:0 1px 4px #0001}.restriction-alert.show{display:block}.wa{display:block;width:100%;border:0;background:#1fa855;color:#fff;text-align:center;border-radius:14px;padding:12px;margin-top:9px;font-size:16px;font-weight:900;cursor:pointer;touch-action:manipulation}.wa:disabled{opacity:.6}.err{color:#b42318}.azclick{cursor:pointer}.mapbox{display:none;position:relative;height:460px;margin:6px 0 10px;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px #0002}.mapclose{position:absolute;top:10px;right:10px;z-index:1000;width:36px;height:36px;border:0;border-radius:8px;background:#fff;color:#333;font-size:24px;line-height:34px;font-weight:700;box-shadow:0 1px 5px #0005;cursor:pointer}.mapbox.show{display:block}@media(max-width:390px){.notam{font-size:9px}.s{min-width:125px}}@media(max-height:740px){body{padding-top:6px}.z{min-height:46px;padding:7px 11px;margin:5px 0}.sec{margin-top:7px}.info{padding:8px 10px}.wa{padding:10px}}@media (min-width:700px){#aircraftinfobox{right:auto!important;width:280px!important;max-width:280px!important}}.ctr-title{display:flex;align-items:center;justify-content:center;gap:7px}.ctr-tower{width:30px;height:30px;flex-shrink:0;vertical-align:middle;color:#111}.flight-weather{margin:8px 0 9px;border:1px solid #d1d5db;border-radius:12px;background:#f9fafb;color:#374151;box-shadow:0 1px 4px #0001;font-size:12px;overflow:hidden;text-align:left}.flight-weather[data-tone="green"]{background:#e6f7ed;border-color:#86c99e;color:#166534}.flight-weather[data-tone="red"]{background:#fee2e2;border-color:#fca5a5;color:#991b1b}.flight-weather summary{list-style:none;padding:9px 11px;cursor:pointer;display:flex;gap:8px;align-items:flex-start}.flight-weather summary::-webkit-details-marker{display:none}.flight-weather summary:after{content:'▾';font-size:13px;margin-left:auto;line-height:1.4}.flight-weather[open] summary:after{content:'▴'}.fw-copy{min-width:0;flex:1}.fw-title{font-size:13px;font-weight:900;line-height:1.3}.fw-reason{font-size:11px;font-weight:700;line-height:1.35;margin-top:3px;white-space:pre-line}.flight-weather[data-compact="true"] summary{align-items:center}.flight-weather[data-compact="true"] .fw-copy{display:flex;align-items:baseline;gap:10px;white-space:nowrap}.flight-weather[data-compact="true"] .fw-title,.flight-weather[data-compact="true"] .fw-reason{font-size:12px;font-weight:800;line-height:1.35;margin:0}.flight-weather[data-compact="true"] .fw-title{flex-shrink:0}.flight-weather[data-compact="true"] .fw-reason{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:480px){.flight-weather[data-compact="true"] .fw-copy{gap:5px}.flight-weather[data-compact="true"] .fw-title,.flight-weather[data-compact="true"] .fw-reason{font-size:clamp(8px,2.55vw,12px)}.flight-weather[data-compact="true"] summary{gap:5px;padding:8px 8px}}.fw-detail{border-top:1px solid #0002;padding:10px 11px;line-height:1.45;color:#111;background:#ffffffa8}.fw-detail pre{font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 10px}.fw-detail a{color:#2563eb;font-weight:700}.fw-detail p{margin:6px 0}
+.fw-airport{margin-top:12px;padding:11px 12px;border:1px solid #dbe1e9;border-radius:11px;background:#fff;color:#111827}
+.fw-airport-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.fw-airport-title{font-size:12px;font-weight:900;line-height:1.35;color:#111827}
+.fw-airport-badge{padding:3px 8px;border-radius:7px;background:#e5e7eb;color:#4b5563;font-size:11px;font-weight:900;white-space:nowrap}
+.fw-airport-badge[data-cat="VFR"]{background:#dcfce7;color:#166534}
+.fw-airport-badge[data-cat="MVFR"]{background:#fef3c7;color:#92400e}
+.fw-airport-badge[data-cat="IFR"]{background:#fee2e2;color:#991b1b}
+.fw-airport-badge[data-cat="LIFR"]{background:#fce7f3;color:#9d174d}
+.fw-airport-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin:0}
+.fw-airport-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid #eef0f3;font-size:11px;min-width:0}
+.fw-airport-row dt{color:#4b5563;font-weight:700;flex-shrink:0;margin:0}
+.fw-airport-row dd{margin:0;text-align:right;font-weight:800;overflow-wrap:anywhere;min-width:0;font-variant-numeric:tabular-nums}
+.fw-airport-row--wide{grid-column:1/-1}
+.fw-airport-row--time dd{color:#374151}
+@media(max-width:480px){.fw-airport-rows{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><div class="w"><h1 class="ctr-title"><svg class="ctr-tower" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h22l-3.8 9H8.8L5 8Z" fill="#dbeafe"/><path d="M8 5h16M16 5V2m-5 15-3 12h16l-3-12M6 29h20M12 9l2 7m6-7-2 7M16 20v6"/><path d="M2.5 5.5 5 7m24.5-1.5L27 7" stroke="#2563eb"/></svg> CTR BRAȘOV</h1><details id="flightweather" class="flight-weather" data-tone="gray"><summary><div class="fw-copy"><div id="fwtitle" class="fw-title" role="status" aria-live="polite">LRBV · Se încarcă METAR / TAF…</div><div id="fwreason" class="fw-reason">Date meteo aeroport Brașov-Ghimbav</div></div></summary><div class="fw-detail"><b id="fwmetar-label">METAR</b><pre id="fwmetar">—</pre><b id="fwtaf-label">TAF</b><pre id="fwtaf">—</pre><p id="fwforecast"></p><p id="fwchecked" style="font-size:10px;color:#4b5563;font-weight:700"></p><a href="https://notamet.com/meteo/LRBV" target="_blank" rel="noopener">NOTAMET</a> · <a href="https://metar-taf.com/metar/LRBV" target="_blank" rel="noopener">METAR-TAF</a> · <a href="https://aviationweather.gov/" target="_blank" rel="noopener">AWC</a><section class="fw-airport" aria-label="Meteo aeroport Brașov – LRBV"><div class="fw-airport-head"><div class="fw-airport-title">✈️ METEO AEROPORT BRAȘOV – LRBV</div><span class="fw-airport-badge" id="fwobs-cat" data-cat="unknown">—</span></div><dl class="fw-airport-rows"><div class="fw-airport-row"><dt>👁️ Vizibilitate:</dt><dd id="fwobs-vis">—</dd></div><div class="fw-airport-row"><dt>💨 Vânt:</dt><dd id="fwobs-wind">—</dd></div><div class="fw-airport-row fw-airport-row--wide"><dt>☁️ Nori:</dt><dd id="fwobs-cloud">—</dd></div><div class="fw-airport-row"><dt>🌡️ Temperatură:</dt><dd id="fwobs-temp">—</dd></div><div class="fw-airport-row"><dt>💧 Punct de rouă:</dt><dd id="fwobs-dew">—</dd></div><div class="fw-airport-row"><dt>📊 QNH:</dt><dd id="fwobs-qnh">—</dd></div><div class="fw-airport-row fw-airport-row--time"><dt>🕒 Actualizat:</dt><dd id="fwobs-time">—</dd></div></dl></section></div></details><div class="sub">Status zone de zbor</div><div style="text-align:center;color:#2563eb;font-size:11px;font-weight:800;margin:-5px 0 8px">👁️ MOD VIZUALIZARE — zonele nu pot fi modificate</div><div class="sec">AZLR</div><div class="z"><div class="left azclick" data-mapzone="AZLR1"><div class="zoneline"><div class="n">AZLR1</div><div class="notamlimit" data-limit="AZLR1">—</div><div class="livecount" data-live="AZLR1">👥 —</div></div><div class="notam none" data-notam="AZLR1">NOTAM: se încarcă…</div></div><button class="s closed" data-zone="AZLR1">🔴 ÎNCHIS</button></div><div id="mapbox" class="mapbox"><button id="mapclose" class="mapclose" type="button" aria-label="Închide harta">×</button></div><div class="z"><div class="left azclick" data-mapzone="AZLR2"><div class="zoneline"><div class="n">AZLR2</div><div class="notamlimit" data-limit="AZLR2">—</div><div class="livecount" data-live="AZLR2">👥 —</div></div><div class="notam none" data-notam="AZLR2">NOTAM: se încarcă…</div></div><button class="s closed" data-zone="AZLR2">🔴 ÎNCHIS</button></div><div class="z"><div class="left azclick" data-mapzone="AZLR3"><div class="zoneline"><div class="n">AZLR3</div><div class="notamlimit" data-limit="AZLR3">—</div><div class="livecount" data-live="AZLR3">👥 —</div></div><div class="notam none" data-notam="AZLR3">NOTAM: se încarcă…</div></div><button class="s closed" data-zone="AZLR3">🔴 ÎNCHIS</button></div><div id="restrictionalert" class="restriction-alert show" role="status">Se încarcă restricțiile NOTAM…</div><div class="sec">Deal - Vale</div><div class="z"><span class="n">DV Bunloc</span><button class="s closed" data-zone="DV Bunloc">🔴 ÎNCHIS</button></div><div class="z"><span class="n">DV Postăvaru</span><button class="s closed" data-zone="DV Postăvaru">🔴 ÎNCHIS</button></div><div class="z"><span class="n">DV Lempeș</span><button class="s closed" data-zone="DV Lempeș">🔴 ÎNCHIS</button></div><div class="info"><div class="sun">🌅 Apus astăzi <span id="date"></span>: <span id="sunset">--:--</span></div><div class="updated" id="updated">Se încarcă statusul comun...</div><div class="notamupdated" id="notamupdated"></div></div><button class="wa" id="wa" style="display:none">📤 Trimite statusul pe WhatsApp</button><div class="note">Mod vizualizare: statusul este citit automat și nu poate fi modificat de pe această pagină.</div></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>const DB='https://ctr-brasov-default-rtdb.europe-west1.firebasedatabase.app',LAT=45.6579,LON=25.6012;const bs=[...document.querySelectorAll('.s')],se=document.getElementById('sunset'),de=document.getElementById('date'),up=document.getElementById('updated'),nu=document.getElementById('notamupdated'),wa=document.getElementById('wa');function rad(d){return d*Math.PI/180}function deg(r){return r*180/Math.PI}function n360(x){x%=360;return x<0?x+360:x}function n24(x){x%=24;return x<0?x+24:x}function sunset(d,lat,lon){const st=new Date(d.getFullYear(),0,0),N=Math.floor((d-st)/86400000),lh=lon/15,t=N+(18-lh)/24,M=.9856*t-3.289;let L=n360(M+1.916*Math.sin(rad(M))+.020*Math.sin(rad(2*M))+282.634),RA=n360(deg(Math.atan(.91764*Math.tan(rad(L)))));RA+=Math.floor(L/90)*90-Math.floor(RA/90)*90;RA/=15;const sd=.39782*Math.sin(rad(L)),cd=Math.cos(Math.asin(sd)),cH=(Math.cos(rad(90.833))-sd*Math.sin(rad(lat)))/(cd*Math.cos(rad(lat)));if(cH>1||cH<-1)return null;const H=deg(Math.acos(cH))/15,T=H+RA-.06571*t-6.622,UT=n24(T-lh),u=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));u.setUTCMinutes(Math.round(UT*60));return u}const now=new Date(),ss=sunset(now,LAT,LON);de.textContent=now.toLocaleDateString('ro-RO',{day:'2-digit',month:'short',year:'numeric'}).replace('.','');if(ss)se.textContent=ss.toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Bucharest'});function paint(b,o){b.dataset.open=o?'1':'0';b.className='s '+(o?'open':'closed');b.textContent=o?'🟢 DESCHIS':'🔴 ÎNCHIS'}function payload(){const zones={};bs.forEach(b=>zones[b.dataset.zone]=b.dataset.open==='1');return{zones,updatedAt:Date.now()}}function formatUpdated(ms){if(!ms)return 'Status comun încă nesalvat.';return 'Ultima actualizare: '+new Date(ms).toLocaleString('ro-RO',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}function message(){
+  const row=(zone,label,gap=' ')=>{
+    const b=bs.find(x=>x.dataset.zone===zone),o=b.dataset.open==='1';
+    return (o?'🟢 ':'🔴 ')+label+gap+'— '+(o?'DESCHIS':'ÎNCHIS')
+  };
+  let a=['🛩️ *CTR BRAȘOV - STATUS*','',
+    row('AZLR1','AZLR1'),
+    row('AZLR2','AZLR2'),
+    row('AZLR3','AZLR3'),'',
+    row('DV Bunloc','DV Bunloc','\u2002\u2002\u2009\u2009\u2009\u2009'),
+    row('DV Postăvaru','DV Postăvaru','\u2009'),
+    row('DV Lempeș','DV Lempeș','\u2002\u2009\u2009\u2009\u2009'),'',
+    '🌅 Apus astăzi: '+se.textContent
+  ];
+  return a.join('\n')
+}
+bs.forEach(b=>{b.disabled=true;b.style.cursor="default";b.style.opacity="1"});async function load(){try{const r=await fetch(DB+'/status.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();if(d&&d.zones){bs.forEach(b=>paint(b,d.zones[b.dataset.zone]===true));up.textContent=formatUpdated(d.updatedAt)}else{bs.forEach(b=>paint(b,false));up.textContent='Status comun indisponibil momentan.'}}catch(e){up.textContent='Nu pot încărca statusul comun.';up.classList.add('err')}}function ptime(s){if(!s||!/^\d{10}$/.test(s))return null;return new Date(Date.UTC(2000+ +s.slice(0,2),+s.slice(2,4)-1,+s.slice(4,6),+s.slice(6,8),+s.slice(8,10)))}function parts(d){if(!d)return null;const o={};new Intl.DateTimeFormat('ro-RO',{timeZone:'Europe/Bucharest',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(p=>o[p.type]=p.value);return o}function dlabel(d){const a=parts(d),b=parts(new Date());if(!a||!b)return'';const x=Date.UTC(+a.year,+a.month-1,+a.day),y=Date.UTC(+b.year,+b.month-1,+b.day),q=Math.round((x-y)/86400000);return q===0?'AZI':q===1?'MÂINE':a.day+'.'+a.month}let notamData=null,map=null,poly=null;const POLYS={AZLR1:'452037N0253658E-452736N0252223E-453843N0253754E-453221N0254805E',AZLR2:'453843N0253754E-454233N0254914E-453953N0255514E-453221N0254805E',AZLR3:'454233N0254914E-453953N0255514E-454710N0260208E-454728N0255306E'};const CTRPOLYS={CTR1:'460129N0254357E-455156N0260636E-452648N0254246E-453151N0253235E-452737N0252226E-452913N0251905E-453100N0252240E-453500N0251630E-453500N0251407E-453801N0251150E-460129N0254357E',CTR2:'453151N0253235E-452648N0254246E-452036N0253658E-452737N0252226E-453151N0253235E',CTR3:'453500N0251407E-453500N0251630E-453100N0252240E-452913N0251905E-452940N0251809E-453500N0251407E'};const CTRLIMITS={CTR1:'GND – FL105',CTR2:'6500 FT AMSL – FL105',CTR3:'6500 FT AMSL – FL105'};function ll(s){const m=s.match(/(\d{2})(\d{2})(\d{2})N(\d{3})(\d{2})(\d{2})E/);return m?[+m[1]+m[2]/60+m[3]/3600,+m[4]+m[5]/60+m[6]/3600]:null}let openMapZone=null,xcData={zones:{AZLR1:{live:[],landed:[]},AZLR2:{live:[],landed:[]},AZLR3:{live:[],landed:[]}},nearbyLive:[],nearbyLanded:[]},pilotLayers=[],aircraftLayers=[],airspaceLayers=[];
+const AIRCRAFT_RADIUS_KM=75;
+function zoneOpen(z){return bs.find(b=>b.dataset.zone===z)?.dataset.open==='1'}
+function pointInPoly(lat,lon,p){let q=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const yi=p[i][0],xi=p[i][1],yj=p[j][0],xj=p[j][1];if(((yi>lat)!=(yj>lat))&&(lon<(xj-xi)*(lat-yi)/(yj-yi)+xi))q=!q}return q}
+const AZLRPTS=Object.fromEntries(Object.entries(POLYS).map(([z,s])=>[z,s.split('-').map(ll).filter(Boolean)]));
+const AZLR_TOP_FT={AZLR1:9000,AZLR2:6000,AZLR3:5000};
+function azlrAt(lat,lon,altFt=null){if(!Number.isFinite(+lat)||!Number.isFinite(+lon))return null;for(const [z,p] of Object.entries(AZLRPTS)){if(pointInPoly(+lat,+lon,p)){if(altFt==null||!Number.isFinite(+altFt)||+altFt<=AZLR_TOP_FT[z])return z}}return null}
+function aircraftAltFt(a){return Number.isFinite(+a?.alt_geom)?+a.alt_geom:(Number.isFinite(+a?.alt_baro)?+a.alt_baro:NaN)}
+function aircraftAzlr(a){return azlrAt(a?.lat,a?.lon,aircraftAltFt(a))}
+function isHelicopter(a){const s=((a?.desc||'')+' '+(a?.t||'')).toUpperCase();return /HELICOPTER|HELI|BELL\s*\d|ROBINSON|EUROCOPTER|AIRBUS HELICOPTERS|EC\d{3}|H\d{3}|AS\d{3}|R\d{2}|AW\d{3}|S-?\d{2}/.test(s)}
+function aircraftClass(a){
+ if(isHelicopter(a))return{kind:'heli',emoji:'🚁',label:'Elicopter'};
+ const t=String(a?.t||'').trim().toUpperCase(),d=String(a?.desc||'').toUpperCase(),f=String(a?.flight||'').trim().toUpperCase(),cat=String(a?.category||'').toUpperCase();
+ const airlinerType=/^(A(?:19|20|21|22|30|31|32|33|34|35|38)\d|B(?:70|71|72|73|74|75|76|77|78)\d|E(?:17|19|290|295)|E1\d{2}|E2\d{2}|CRJ\d|AT(?:4|7)\d|DH8[A-D]?|F70|F100|SU95|BCS[13]|MD(?:8\d|9\d)|DC(?:9|10)|IL(?:62|76|86|96)|TU(?:134|154|204)|AN(?:12|24|26|72|124|148|158))$/;
+ const airlineCall=/^(ROT|WZZ|RYR|RYS|DLH|AUA|LOT|THY|TAR|KLM|AFR|BAW|EZY|SWR|SAS|FIN|QTR|UAE|ETD|ELY|AEE|PGT|TVS|BEL|IBE|VLG|TRA|CFG|EWG|EXS|TUI|AIC|MSR|MEA|CCA|CES|CSN|KAL|JAL|ANA)[0-9A-Z]+$/;
+ const largeDesc=/AIRLINER|PASSENGER|COMMERCIAL|JET TRANSPORT|AIR TRANSPORT|TURBOPROP TRANSPORT/.test(d);
+ const largeCat=/^A[345]$/.test(cat);
+ const isAirliner=airlinerType.test(t)||airlineCall.test(f)||largeDesc||largeCat;
+ return isAirliner?{kind:'airliner',emoji:'✈️',label:'Avion de linie / transport'}:{kind:'small',emoji:'🛩️',label:'Avion mic / GA'};
+}
+function aircraftIcon(a,track,color,size=24){
+ const tr=Number.isFinite(+track)?+track:0,c=aircraftClass(a),px=c.kind==='airliner'?Math.round(size*1.16):size;
+ const svg=c.kind==='heli'
+ ? '<svg viewBox="0 0 32 32" width="'+px+'" height="'+px+'" aria-hidden="true"><g fill="'+color+'" stroke="#fff" stroke-width=".7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="16" cy="12" rx="4.4" ry="6.2"/><path d="M15 17.5h2v7.5h-2z"/><path d="M11 25h10l4 2.4v1.8l-9-2-9 2v-1.8z"/><path d="M3 5l11.5 8.8M29 5L17.5 13.8M3 19l11.5-8.8M29 19L17.5 10.2" fill="none" stroke="'+color+'" stroke-width="2.3"/></g></svg>'
+ : c.kind==='small'
+ ? '<svg viewBox="0 0 28 28" width="'+px+'" height="'+px+'" aria-hidden="true"><path d="M14 2.5l1.1 8.1 9.2 2.2v2.5l-9-.7.6 7.1 3.2 1.6v1.5L14 23l-5.1 1.8v-1.5l3.2-1.6.6-7.1-9 .7v-2.5l9.2-2.2z" fill="'+color+'" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/></svg>'
+ : '<svg viewBox="0 0 32 32" width="'+px+'" height="'+px+'" aria-hidden="true"><path d="M16 2l2.2 10 10 4v2.8l-10.2-1.5 1.1 8.6 3.5 2.1v1.8L16 27.4 9.4 30v-1.8l3.5-2.1 1.1-8.6L3.8 19v-2.8l10-4z" fill="'+color+'" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>';
+ return L.divIcon({className:'',html:'<div style="width:'+px+'px;height:'+px+'px;filter:drop-shadow(0 1px 2px #fff);transform:rotate('+tr+'deg);transform-origin:50% 50%">'+svg+'</div>',iconSize:[px,px],iconAnchor:[px/2,px/2],popupAnchor:[0,-px/2]})
+}
+function paragliderIcon(landed){
+ const wingFill=landed?'#9aa0a6':'#ffea00',wingStroke=landed?'#7a7f86':'#8a6d00',lineColor=landed?'#7a7f86':'#111',pilotColor=landed?'#7a7f86':'#111';
+ return L.divIcon({className:'',html:'<div style="width:26px;height:22px;position:relative;filter:drop-shadow(0 1px 2px #0007)"><svg viewBox="0 0 48 40" width="26" height="22" aria-hidden="true"><path d="M5 12 Q24 -2 43 12 Q37 7 24 7 Q11 7 5 12Z" fill="'+wingFill+'" stroke="'+wingStroke+'" stroke-width="1"/><path d="M13 12 L22 28 M35 12 L26 28" stroke="'+lineColor+'" stroke-width="2.3" stroke-linecap="round"/><circle cx="24" cy="31" r="3.5" fill="'+pilotColor+'"/></svg></div>',iconSize:[26,22],iconAnchor:[13,11],popupAnchor:[0,-13]})
+}
+function drawAirspace(target,layers){layers.forEach(x=>target.removeLayer(x));layers.length=0;for(const [n,s] of Object.entries(CTRPOLYS)){const q=L.polygon(s.split('-').map(ll).filter(Boolean),{color:'#d9363e',weight:2,fillColor:'#d9363e',fillOpacity:.24}).addTo(target).bindPopup('<b>BRAȘOV '+n+'</b><br><b>'+CTRLIMITS[n]+'</b><br>Clasa C');layers.push(q)}for(const [z,s] of Object.entries(POLYS)){const o=zoneOpen(z),col=o?'#159447':'#2563eb';const q=L.polygon(s.split('-').map(ll).filter(Boolean),{color:col,weight:3,fillColor:col,fillOpacity:o?.16:.08}).addTo(target);if(target===airFullMap)q.on('click',e=>{L.DomEvent.stopPropagation(e);showAzlrInfo(z)});else q.bindPopup('<b>'+z+'</b><br>'+(o?'🟢 DESCHIS':'🔵 ÎNCHIS'));layers.push(q)}}
+
+function drawAircraft(){if(!map)return;aircraftLayers.forEach(x=>map.removeLayer(x));aircraftLayers=[];for(const a of (window.__aircraft100km||[])){if(Number.isFinite(+a.lat)&&Number.isFinite(+a.lon)){const tr=Number.isFinite(+a.track)?+a.track:0,ft=Number.isFinite(+a.alt_geom)?+a.alt_geom:(Number.isFinite(+a.alt_baro)?+a.alt_baro:NaN),alt=Number.isFinite(ft)?Math.round(ft*0.3048):null,kmh=Number.isFinite(+a.gs)?Math.round(+a.gs*1.852):null,name=(a.flight||a.r||a.hex||'Aeronavă').trim(),typ=a.desc||a.t||'',dist=Number.isFinite(+a.dst)?Math.round(+a.dst*1.852):null;const az=aircraftAzlr(a),clr=az?'#d9363e':'#111',cls=aircraftClass(a);const icon=aircraftIcon(a,tr,clr,24);const m=L.marker([+a.lat,+a.lon],{icon,zIndexOffset:500}).addTo(map).bindPopup('<b>'+cls.emoji+' '+name+(typ?' · '+typ:'')+(alt!=null?' · '+alt+' m':'')+'</b><br><span style="color:#6b7280">'+cls.label+'</span><br>'+(az?'<b style="color:#d9363e">⚠️ ÎN '+az+'</b><br>':'')+(a.r&&a.r!==name?'Reg: '+a.r+'<br>':'')+'Alt: '+(alt??'—')+' m ASL<br>Viteză: '+(kmh??'—')+' km/h<br>Distanță: '+(dist??'—')+' km');aircraftLayers.push(m)}}}
+function showMap(z){const box=document.getElementById('mapbox'),row=document.querySelector('[data-mapzone="'+z+'"]').closest('.z');if(box.previousElementSibling!==row)row.insertAdjacentElement('afterend',box);if(openMapZone===z&&box.classList.contains('show')){box.classList.remove('show');openMapZone=null;return}openMapZone=z;const pts=POLYS[z].split('-').map(ll).filter(Boolean),x=notamData?.zones?.[z];box.classList.add('show');if(!map){map=L.map('mapbox');L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map)}if(poly)map.removeLayer(poly);drawAirspace(map,airspaceLayers);poly=L.polygon(pts,{color:zoneOpen(z)?'#159447':'#2563eb',weight:4,fillOpacity:0}).addTo(map);poly.bindPopup('<b>'+z+'</b><br>'+(x?.notam||'NOTAM —')+'<br>'+((x?.lower&&x?.upper)?x.lower+' – '+x.upper:'—')).openPopup();map.fitBounds(poly.getBounds(),{padding:[20,20]});
+  pilotLayers.forEach(x=>map.removeLayer(x));pilotLayers=[];
+  {const seen=new Set(),items=[];for(const p of (xcData?.nearbyLive||[])){items.push({...p,_landed:false,_near:true});seen.add(p.uuid)}for(const p of (xcData?.nearbyLanded||[])){if(!seen.has(p.uuid)){items.push({...p,_landed:true,_near:true});seen.add(p.uuid)}}for(const p of (xcData?.zones?.[z]?.landed||[])){if(!seen.has(p.uuid)){items.push({...p,_landed:true});seen.add(p.uuid)}}items.forEach(p=>{if(Number.isFinite(p.lat)&&Number.isFinite(p.lon)){const icon=paragliderIcon(p._landed);const m=L.marker([p.lat,p.lon],{icon}).addTo(map).bindPopup('<b>'+(p.name||p.username||'Pilot')+'</b><br>'+(p.username?'@'+p.username+'<br>':'')+(p._landed?'🛬 ATERIZAT<br>':'🪂 LIVE'+(p._near?' · max. 50 km Brașov':'')+'<br>')+'Alt: '+(p.alt??'—')+' m');pilotLayers.push(m)}})}
+  drawAircraft();
+  setTimeout(()=>map.invalidateSize(),50)}document.getElementById('mapclose').onclick=e=>{e.stopPropagation();document.getElementById('mapbox').classList.remove('show');openMapZone=null};document.querySelectorAll('[data-mapzone]').forEach(e=>e.onclick=()=>showMap(e.dataset.mapzone));function nr(x){const da=ptime(x?.from),db=ptime(x?.to),a=parts(da),b=parts(db);return x?.notam&&a&&b?'<span class="notam-number">'+x.notam+'</span> · '+dlabel(da)+' '+a.hour+':'+a.minute+'–'+b.hour+':'+b.minute:'—'}
+async function loadNotams(){try{
+ const r=await fetch('https://ctr-brasov-notam.danbrasov77.workers.dev/notams?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
+ const d=await r.json();if(!d?.ok)throw Error(d?.error||'NOTAM');
+ const now=new Date(),today=parts(now);
+ const pickToday=x=>{
+  if(x?.notam)return x;
+  const h=(x?.all||[]).find(a=>{
+   const f=ptime(a?.from),t=ptime(a?.to),p=parts(f);
+   return f&&t&&p&&today&&p.year===today.year&&p.month===today.month&&p.day===today.day&&t>now;
+  });
+  return h?{...x,...h,lower:x?.lower,upper:x?.upper}:x;
+ };
+ ['AZLR1','AZLR2','AZLR3'].forEach(z=>{if(d?.zones?.[z])d.zones[z]=pickToday(d.zones[z])});
+ notamData=d;
+ ['AZLR1','AZLR2','AZLR3'].forEach(z=>{
+  const x=d?.zones?.[z],e=document.querySelector('[data-notam="'+z+'"]'),l=document.querySelector('[data-limit="'+z+'"]'),v=nr(x);
+  e.innerHTML='NOTAM: '+v;e.classList.toggle('none',v==='—');
+  l.textContent=x?.lower&&x?.upper?x.lower+' – '+x.upper:'—';
+ });
+ if(d.checkedAt)nu.textContent='NOTAM verificat: '+new Date(d.checkedAt).toLocaleString('ro-RO',{timeZone:'Europe/Bucharest',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+}catch(e){console.warn('Cloudflare NOTAM indisponibil',e);document.querySelectorAll('[data-notam]').forEach(x=>{x.textContent='NOTAM: —';x.classList.add('none')});nu.textContent='Date NOTAM indisponibile.'}}wa.onclick=null;load();loadNotams()</script><div id="quicklinks" style="max-width:560px;margin:10px auto 0;display:flex;gap:8px;padding:0 14px">
+  <button id="wsprobe" type="button" style="flex:1;min-width:0;border:1px solid #d1d5db;border-radius:14px;background:#fff;padding:10px 6px;box-shadow:0 1px 4px #0001;color:#2563eb;font-weight:900;font-size:11px;line-height:1.25;cursor:pointer">🪂 XContest LIVE<br><span style="font-size:9px;font-weight:700;color:#6b7280">conectare…</span></button>
+  <button id="airprobe" type="button" style="flex:1;min-width:0;border:1px solid #d1d5db;border-radius:14px;background:#fff;padding:10px 6px;box-shadow:0 1px 4px #0001;color:#2563eb;font-weight:900;font-size:11px;line-height:1.25;cursor:pointer">✈️ Avioane LIVE<br><span style="font-size:9px;font-weight:700;color:#6b7280">&lt;5000 m · 75 km</span></button>
+  <button id="ghvhead" type="button" style="flex:1;min-width:0;border:1px solid #d1d5db;border-radius:14px;background:#fff;padding:10px 6px;box-shadow:0 1px 4px #0001;color:#111;font-weight:900;font-size:11px;line-height:1.25;cursor:pointer">🛫 GHV astăzi<br><span style="font-size:9px;font-weight:700;color:#6b7280">se încarcă…</span></button>
+</div>
+<div id="ghvlist" style="display:none;max-width:532px;margin:8px auto 0;text-align:left;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 1px 4px #0001;font-size:11px"></div>
+<div id="airmapfull" style="display:none;position:fixed;inset:0;z-index:9999;background:#fff"><div id="airmap" style="width:100%;height:100%"></div><div id="notamcontrols" style="position:fixed;top:calc(env(safe-area-inset-top, 0px) + 8px);left:62px;z-index:20000;display:flex;flex-direction:column;align-items:flex-start;gap:4px"><button id="notamredbtn" style="border:1px solid #b91c1c;border-radius:8px;padding:4px 6px;background:#fff;color:#b91c1c;font-weight:800;font-size:9px;box-shadow:0 1px 4px #0004">⛔ Restricții ✓</button><button id="notamorangebtn" style="border:1px solid #d97706;border-radius:8px;padding:4px 6px;background:#fff;color:#d97706;font-weight:800;font-size:9px;box-shadow:0 1px 4px #0004">⚠️ Avertizări</button><button id="notamcorrbtn" style="border:1px solid #7c3aed;border-radius:8px;padding:4px 6px;background:#fff;color:#7c3aed;font-weight:800;font-size:9px;box-shadow:0 1px 4px #0004">🛣️ Coridoare</button><button id="notamtomorrowbtn" style="border:1px solid #0f766e;border-radius:8px;padding:4px 6px;background:#fff;color:#0f766e;font-weight:800;font-size:9px;box-shadow:0 1px 4px #0004">📅 NOTAM mâine</button><div id="restrictiondaystatus" style="max-width:min(235px,calc(100vw - 120px));padding:5px 7px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;font-size:10px;line-height:1.35;box-shadow:0 1px 4px #0003"><div id="restrictiontodaystatus" role="status">Azi: se încarcă…</div><div id="restrictiontomorrowstatus" role="status">Mâine: se încarcă…</div><a href="https://aisro.ro/aboutais/about.php" target="_blank" rel="noopener noreferrer">Briefing oficial ROMATSA</a></div><button id="meteobtn" style="border:1px solid #2563eb;border-radius:8px;padding:4px 6px;background:#fff;color:#2563eb;font-weight:800;font-size:9px;box-shadow:0 1px 4px #0004">💨 Meteo ✓</button></div><div id="windlegend" style="display:none;position:fixed;bottom:calc(env(safe-area-inset-bottom, 0px) + 22px);left:8px;z-index:20000;background:#fffffff5;border-radius:8px;border:1px solid #d1d5db;box-shadow:0 1px 5px #0003;padding:6px 8px;font-size:10px;font-weight:800;color:#111;max-width:calc(100vw - 16px)"><div style="font-size:10px;margin-bottom:4px">Vânt · km/h</div><div style="display:flex;flex-wrap:wrap;gap:8px"><span style="display:inline-flex;align-items:center;gap:3px;white-space:nowrap"><span style="background:#0284c7;width:10px;height:10px;border:1px solid #0003;border-radius:3px"></span>0–9</span><span style="display:inline-flex;align-items:center;gap:3px;white-space:nowrap"><span style="background:#eab308;width:10px;height:10px;border:1px solid #0003;border-radius:3px"></span>10–19</span><span style="display:inline-flex;align-items:center;gap:3px;white-space:nowrap"><span style="background:#f97316;width:10px;height:10px;border:1px solid #0003;border-radius:3px"></span>20–29</span><span style="display:inline-flex;align-items:center;gap:3px;white-space:nowrap"><span style="background:#dc2626;width:10px;height:10px;border:1px solid #0003;border-radius:3px"></span>≥30</span><span style="display:inline-flex;align-items:center;gap:3px;white-space:nowrap"><span style="background:#6b7280;width:10px;height:10px;border:1px solid #0003;border-radius:3px"></span>offline/lipsă</span></div><div style="font-size:9px;color:#4b5563;font-weight:600;margin-top:3px">○ Calm / direcție indisponibilă</div></div><div id="aircraftinfobox" style="display:none;position:fixed;top:calc(env(safe-area-inset-top, 0px) + 8px);left:154px;right:72px;z-index:20000;background:#fff;border-radius:10px;padding:8px 10px;box-shadow:0 1px 5px #0005;color:#111;font-size:12px;line-height:1.35;max-height:180px;overflow:auto"></div><button id="airmapclose" aria-label="Închide harta" style="position:fixed;top:calc(env(safe-area-inset-top, 0px) + 16px);right:16px;z-index:20000;border:2px solid #333;border-radius:50%;width:46px;height:46px;background:#fff;color:#111;font-size:30px;font-weight:700;line-height:40px;box-shadow:0 2px 10px #0008;-webkit-appearance:none;appearance:none">×</button></div>
+<script>
+(async function(){
+ const h=document.getElementById('ghvhead'),b=document.getElementById('ghvlist');
+ const clean=s=>s.replace(/GHV BRASOV\s*-\s*/i,'').replace(/\s*-\s*GHV BRASOV/i,'');
+ try{
+  const r=await fetch('https://ctr-brasov-aircraft.vercel.app/api/ghv',{cache:'no-store'});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const d=await r.json(),A=d.arrivals||[],D=d.departures||[];
+  h.innerHTML='🛫 GHV astăzi<br><span style="font-size:9px;font-weight:700;color:#6b7280">'+A.length+' sosiri / '+D.length+' plecări</span>';
+  const rows=(a,arr)=>a.map(x=>'<div style="padding:3px 0;border-bottom:1px solid #eee"><b>'+x.time+'</b> · '+x.flight+' · '+(arr?'← ':'→ ')+clean(x.route)+'</div>').join('');
+  b.innerHTML='<div style="font-weight:900;margin-bottom:4px">🛬 SOSIRI</div>'+rows(A,true)+'<div style="font-weight:900;margin:10px 0 4px">🛫 PLECĂRI</div>'+rows(D,false);
+  h.onclick=()=>{b.style.display=b.style.display==='none'?'block':'none'};
+ }catch(e){h.innerHTML='🛫 GHV astăzi<br><span style="font-size:9px;font-weight:700;color:#c0392b">program indisponibil</span>'}
+})();
+</script>
+<script>
+let airFullMap=null,airFullLayers=[],airFullAirspace=[],airFullPilotLayers=[],airFullRestrictionLayers=[],airWeatherLayers=[],airAnmLayers=[],airPgLayers=[],airTrailLayer=null,selectedAircraftHex=null,selectedWeather=false,selectedAnmStation=null,selectedPgStation=null,selectedAzlr=null,weatherData=null,anmStations=[],anmHistory={stations:{}},pgStations=[],pgHistory={stations:{}},restrictionData={items:[]},notamTomorrowMode=false,notamRedVisible=true,notamOrangeVisible=true,notamCorrVisible=false,weatherVisible=true;const aircraftTrails=new Map();
+const ANM_STALE_MS=150*60*1000;
+const ANM_ELEVATIONS={
+ 'anm-baraolt':508,
+ 'anm-brasov-ghimbav':534,
+ 'anm-campina':461,
+ 'anm-campulung-muscel':681,
+ 'anm-fagaras':428,
+ 'anm-fundata':1384,
+ 'anm-intorsura-buzaului':707,
+ 'anm-lacauti':1776,
+ 'anm-odorheiul-secuiesc':523,
+ 'anm-patarlagele':289,
+ 'anm-penteleu':1632,
+ 'anm-predeal':1090,
+ 'anm-sfantu-gheorghe-munte':523,
+ 'anm-sinaia-1500':1510,
+ 'anm-targu-secuiesc':568,
+ 'anm-varful-omu':2504
+};
+function showAircraftTrail(hex){selectedAircraftHex=hex;if(airTrailLayer){airFullMap.removeLayer(airTrailLayer);airTrailLayer=null}let pts=[...(aircraftTrails.get(hex)||[])];const live=(window.__aircraft100km||[]).find(x=>String(x.hex||'').toLowerCase()===String(hex).toLowerCase());if(live&&Number.isFinite(+live.lat)&&Number.isFinite(+live.lon)){const ft=aircraftAltFt(live),altM=Number.isFinite(ft)?ft*0.3048:null,last=pts[pts.length-1];if(!last||Math.abs(+last.lat-(+live.lat))>1e-6||Math.abs(+last.lon-(+live.lon))>1e-6)pts.push({lat:+live.lat,lon:+live.lon,altM})}if(pts.length>1){const segs=[];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],alt=((Number.isFinite(+a.altM)?+a.altM:99999)+(Number.isFinite(+b.altM)?+b.altM:99999))/2,midLat=(a.lat+b.lat)/2,midLon=(a.lon+b.lon)/2,altFt=Number.isFinite(alt)?alt/0.3048:NaN,inAzlr=!!azlrAt(midLat,midLon,altFt),col=inAzlr?'#d9363e':(alt<3050?'#f59e0b':'#7c3aed');segs.push(L.polyline([[a.lat,a.lon],[b.lat,b.lon]],{color:col,weight:2,opacity:.9}))}airTrailLayer=L.layerGroup(segs).addTo(airFullMap)}}
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function notamLocalTime(s){if(!s||!/^[0-9]{10}$/.test(s))return'—';const d=new Date(Date.UTC(2000+ +s.slice(0,2),+s.slice(2,4)-1,+s.slice(4,6),+s.slice(6,8),+s.slice(8,10)));return d.toLocaleString('ro-RO',{timeZone:'Europe/Bucharest',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function notamInterval(a,b){
+ const fa=notamLocalTime(a),fb=notamLocalTime(b);
+ if(fa==='—'||fb==='—')return fa+'–'+fb;
+ const ma=fa.match(/^(\d{2}\.\d{2}),?\s*(\d{2}:\d{2})$/),mb=fb.match(/^(\d{2}\.\d{2}),?\s*(\d{2}:\d{2})$/);
+ if(ma&&mb&&ma[1]===mb[1])return ma[1]+' '+ma[2]+'–'+mb[2];
+ return fa+' – '+fb;
+}
+function kmFromBrasov(p){const R=6371,rr=x=>x*Math.PI/180,a=rr(+p[0]-45.6579),b=rr(+p[1]-25.6012),h=Math.sin(a/2)**2+Math.cos(rr(45.6579))*Math.cos(rr(+p[0]))*Math.sin(b/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function localXY(p){const k=111.32,cl=Math.cos(45.6579*Math.PI/180);return[(+p[1]-25.6012)*k*cl,(+p[0]-45.6579)*k]}
+function localLL(x,y){const k=111.32,cl=Math.cos(45.6579*Math.PI/180);return[45.6579+y/k,25.6012+x/(k*cl)]}
+function segDistBrasov(a,b){const A=localXY(a),B=localXY(b),vx=B[0]-A[0],vy=B[1]-A[1],d=vx*vx+vy*vy;if(!d)return Math.hypot(A[0],A[1]);const t=Math.max(0,Math.min(1,-(A[0]*vx+A[1]*vy)/d)),x=A[0]+t*vx,y=A[1]+t*vy;return Math.hypot(x,y)}
+function corridorRect(a,b,w){const A=localXY(a),B=localXY(b),dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy);if(!L)return null;const ox=-dy/L*w,oy=dx/L*w;return[localLL(A[0]+ox,A[1]+oy),localLL(B[0]+ox,B[1]+oy),localLL(B[0]-ox,B[1]-oy),localLL(A[0]-ox,A[1]-oy)]}
+function corridorParts(desc){const m=String(desc||'').match(/([0-9.]+)\s*NM\s+EITHER SIDE OF A STRAIGHT LINE/i);if(!m)return[];const w=+m[1]*1.852,raw=String(desc||'').match(/\d{6}[NS]\d{7}[EW]/g)||[],pts=raw.map(ll).filter(Boolean),out=[];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];if(a[0]===b[0]&&a[1]===b[1])continue;if(segDistBrasov(a,b)<=AIRCRAFT_RADIUS_KM+w){const poly=corridorRect(a,b,w);if(poly)out.push(poly)}}return out}
+function drawFullRestrictions(){
+ if(!airFullMap)return;
+ airFullRestrictionLayers.forEach(x=>airFullMap.removeLayer(x));airFullRestrictionLayers=[];
+ for(const r of (restrictionData?.items||[])){
+  const red=r.severity==='red',rawDesc=String(r.description||''),sh=r.shape||{},corr=/EITHER SIDE OF A STRAIGHT LINE/i.test(rawDesc);
+  if((red&&!notamRedVisible)||(!red&&!corr&&!notamOrangeVisible)||(corr&&!notamCorrVisible))continue;
+  if(!red&&/GLD FLT WILL TAKE PLACE/i.test(rawDesc))continue;
+  
+  const col=red?'#dc2626':(corr?'#7c3aed':'#f59e0b'),fill=red?.22:(corr?.12:.16),desc=esc(rawDesc);
+  const interval=(r.schedule?esc(r.schedule):notamLocalTime(r.from)+' – '+notamLocalTime(r.to));
+  const popup='<b>'+(red?'⛔ ':(corr?'🛣️ ':'⚠️ '))+esc(r.notam||'NOTAM')+'</b><br><b>Limite:</b> '+esc(r.lower||'—')+' – '+esc(r.upper||'—')+'<br><b>Interval:</b> '+interval+'<br><b>Descriere:</b><br>'+desc+'<br><span style="font-size:9px;color:#666">Sursa: ROMATSA Current restrictions</span>';
+  if(corr){
+    for(const poly of corridorParts(rawDesc)){const layer=L.polygon(poly,{color:col,weight:2,fillColor:col,fillOpacity:fill}).addTo(airFullMap).bindPopup(popup,{maxWidth:320});airFullRestrictionLayers.push(layer)}
+    continue;
+  }
+  let layer=null;
+  if(sh.type==='polygon'&&Array.isArray(sh.points)&&sh.points.length>=3)layer=L.polygon(sh.points,{color:col,weight:2,fillColor:col,fillOpacity:fill});
+  else if(sh.type==='circle'&&Array.isArray(sh.center)&&Number.isFinite(+sh.radiusKm))layer=L.circle(sh.center,{radius:+sh.radiusKm*1000,color:col,weight:2,fillColor:col,fillOpacity:fill});
+  if(layer){layer.addTo(airFullMap).bindPopup(popup,{maxWidth:320});airFullRestrictionLayers.push(layer)}
+ }
+}
+function drawFullPilots(){
+ if(!airFullMap)return;
+ airFullPilotLayers.forEach(x=>airFullMap.removeLayer(x));airFullPilotLayers=[];
+ const seen=new Set(),items=[];
+ for(const p of (xcData?.nearbyLive||[])){items.push({...p,_landed:false});seen.add(p.uuid)}
+ for(const p of (xcData?.nearbyLanded||[])){if(!seen.has(p.uuid)){items.push({...p,_landed:true});seen.add(p.uuid)}}
+ for(const p of items){if(Number.isFinite(+p.lat)&&Number.isFinite(+p.lon)){const icon=paragliderIcon(p._landed),m=L.marker([+p.lat,+p.lon],{icon,zIndexOffset:700}).addTo(airFullMap).bindPopup('<b>'+(p.name||p.username||'Pilot')+'</b><br>'+(p.username?'@'+p.username+'<br>':'')+(p._landed?'🛬 ATERIZAT<br>':'🪂 LIVE · max. 50 km Brașov<br>')+'Alt: '+(p.alt??'—')+' m');airFullPilotLayers.push(m)}}
+}
+
+function windPalette(speed,offline){
+ if(offline||!Number.isFinite(speed)||speed<0)return {color:'#6b7280',light:'#e5e7eb',edge:'#374151'};
+ if(speed<10)return {color:'#0284c7',light:'#bae6fd',edge:'#075985'};
+ if(speed<20)return {color:'#eab308',light:'#fef08a',edge:'#92400e'};
+ if(speed<30)return {color:'#f97316',light:'#fed7aa',edge:'#9a3412'};
+ return {color:'#dc2626',light:'#fecaca',edge:'#991b1b'};
+}
+function weatherIcon(dir,speed,offline=false){
+ const hasSpeed=speed!==null&&speed!==undefined&&speed!==''&&Number.isFinite(+speed)&&+speed>=0;
+ const hasDir=dir!==null&&dir!==undefined&&dir!==''&&Number.isFinite(+dir);
+ const v=hasSpeed?Math.round(+speed):NaN,p=windPalette(v,offline),txt=offline||!hasSpeed?'—':v;
+ const shape='M18 2.5 L33 33 L18 26 L3 33 Z';
+ const isCircle=offline||!hasDir||!hasSpeed||v===0;
+ const size=isCircle?18:27,font=isCircle?18:14,outline=isCircle?2.5:3;
+ const g=isCircle
+  ? '<circle cx="18" cy="18" r="13" fill="'+p.light+'" stroke="#fff" stroke-width="4"/><circle cx="18" cy="18" r="13" fill="'+p.light+'" stroke="'+p.edge+'" stroke-width="1.8"/>'
+  : '<g transform="rotate('+((+dir+180)%360)+' 18 18)"><path d="'+shape+'" fill="'+p.light+'" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>'+
+   '<path d="M18 2.5 L33 33 L18 26 Z" fill="'+p.color+'"/><path d="'+shape+'" fill="none" stroke="'+p.edge+'" stroke-width="1.7" stroke-linejoin="round"/><path d="M18 2.5 L18 26" stroke="'+p.edge+'" stroke-width=".8"/></g>';
+ return L.divIcon({className:'',iconSize:[size,size],iconAnchor:[size/2,size/2],html:'<svg width="'+size+'" height="'+size+'" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;filter:drop-shadow(0 1px 1px #0005)">'+g+'<text x="18" y="19" text-anchor="middle" dominant-baseline="middle" font-size="'+font+'" font-weight="900" fill="#111827" stroke="#fff" stroke-width="'+outline+'" stroke-linejoin="round" paint-order="stroke fill">'+txt+'</text></svg>'});
+}
+function weatherGraph(points){
+ const p=(points||[]).filter(x=>Number.isFinite(+x.t)&&(Number.isFinite(+x.windKmh)||Number.isFinite(+x.gustKmh)));
+ if(!p.length)return '<div style="margin-top:5px;color:#666">Istoric 4 h indisponibil.</div>';
+ const W=270,H=92,L=28,R=6,T=6,B=18,t0=Math.min(...p.map(x=>+x.t)),t1=Math.max(...p.map(x=>+x.t)),ymax=Math.max(45,Math.ceil(Math.max(...p.flatMap(x=>[Number(x.windKmh)||0,Number(x.gustKmh)||0]))/15)*15);
+ const X=t=>L+(W-L-R)*(t1===t0?.5:(t-t0)/(t1-t0)),Y=v=>T+(H-T-B)*(1-v/ymax);
+ const line=k=>p.filter(x=>Number.isFinite(+x[k])).map((x,i,a)=>(i?'L':'M')+X(+x.t).toFixed(1)+' '+Y(+x[k]).toFixed(1)).join(' ');
+ const labels=[0,.5,1].map(q=>{const t=t0+(t1-t0)*q,ds=new Date(t).toLocaleTimeString('ro-RO',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit'});return '<text x="'+X(t).toFixed(1)+'" y="'+(H-3)+'" text-anchor="middle" font-size="9" fill="#666">'+ds+'</text>'}).join('');
+ const grid=[ymax,ymax*2/3,ymax/3,0].map(v=>'<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'" stroke="'+(v===0?'#ddd':'#eee')+'"/><text x="2" y="'+(Y(v)+3)+'" font-size="9" fill="#666">'+v+'</text>').join('');
+ const latest=[...p].reverse().find(x=>Number.isFinite(+x.windKmh)),lastWind=latest?+latest.windKmh:null;
+ let band='';
+ if(Number.isFinite(lastWind)&&lastWind>30)band='<rect x="'+L+'" y="'+Y(ymax)+'" width="'+(W-L-R)+'" height="'+(Y(30)-Y(ymax))+'" fill="rgba(220,38,38,.16)"/>';
+ else if(Number.isFinite(lastWind)&&lastWind>=15)band='<rect x="'+L+'" y="'+Y(30)+'" width="'+(W-L-R)+'" height="'+(Y(15)-Y(30))+'" fill="rgba(245,158,11,.18)"/>';
+ return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:92px;margin-top:5px;display:block">'+band+grid+'<path d="'+line('windKmh')+'" fill="none" stroke="#2563eb" stroke-width="2"/><path d="'+line('gustKmh')+'" fill="none" stroke="#f59e0b" stroke-width="2"/>'+labels+'</svg><div style="font-size:9px;margin-top:-2px"><span style="color:#2563eb;font-weight:800">— vânt</span> &nbsp; <span style="color:#d97706;font-weight:800">— rafală</span> · km/h</div>'
+}
+function windCardinal(deg){
+ if(!Number.isFinite(+deg))return'—';
+ const dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSV','SV','VSV','V','VNV','NV','NNV'];
+ return dirs[Math.round((((+deg)%360)+360)%360/22.5)%16];
+}
+function showWeatherInfo(){
+ const box=document.getElementById('aircraftinfobox');if(!box||!weatherData?.current)return;
+ const w=weatherData.current,s=weatherData.station||{},tm=Number.isFinite(+w.t)?new Date(+w.t).toLocaleTimeString('ro-RO',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit'}):'—';
+ box.innerHTML='<div style="font-size:9px;line-height:1.25"><b style="font-size:10px">💨 '+esc(s.name||'Stație meteo')+'</b><br><span style="color:#666">METAR LRBV</span><br>Vânt: <b>'+(anmNum(w.windKmh)!==null?Math.round(+w.windKmh):'—')+' km/h</b> · rafală '+(Number.isFinite(+w.gustKmh)?Math.round(+w.gustKmh):'—')+' km/h<br>Direcție: '+(Number.isFinite(+w.dir)?'<b>'+windCardinal(w.dir)+'</b> · '+Math.round(+w.dir)+'°':'—')+(Number.isFinite(+w.tempC)?' · 🌡️ '+(+w.tempC).toFixed(1)+' °C':'')+' · '+tm+weatherGraph(weatherData.history)+'</div>';
+ box.style.display='block';
+}
+function clearSelectedWeather(){selectedWeather=false;const box=document.getElementById('aircraftinfobox');if(box){box.style.display='none';box.innerHTML=''}}
+function drawWeather(){
+ if(!airFullMap)return;
+ airWeatherLayers.forEach(x=>airFullMap.removeLayer(x));airWeatherLayers=[];
+ if(!weatherVisible||!weatherData?.station||!weatherData?.current)return;
+ const s=weatherData.station,w=weatherData.current;
+ if(anmNum(s.lat)===null||anmNum(s.lon)===null)return;
+ if(!airportWindPreferred()&&ghimbavFallback())return;
+ const m=L.marker([+s.lat,+s.lon],{icon:weatherIcon(w.dir,w.windKmh,!airportWindPreferred()),zIndexOffset:900}).addTo(airFullMap);
+ m.on('click',()=>{if(selectedWeather){clearSelectedWeather();return}clearSelectedAircraft();selectedAnmStation=null;selectedAzlr=null;selectedWeather=true;showWeatherInfo()});
+ airWeatherLayers.push(m);
+}
+async function loadWeather(){
+ try{
+  const r=await fetch('https://ctr-brasov-aircraft.vercel.app/api/meteo',{cache:'no-store'});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const d=await r.json();if(!d?.ok)throw Error(d?.error||'meteo');
+  weatherData=d;
+  if(airFullMap&&document.getElementById('airmapfull')?.style.display==='block'){drawWeather();drawAnmWeather();if(selectedWeather){if(airportWindPreferred()||!ghimbavFallback())showWeatherInfo();else clearSelectedWeather()}if(selectedAnmStation&&airportWindPreferred()&&isGhimbav(anmStations.find(s=>s.id===selectedAnmStation)||{}))clearSelectedAnm()}
+ }catch(e){console.warn('Meteo LRBV indisponibil',e)}
+}
+
+function showPgInfo(s){
+ const box=document.getElementById('aircraftinfobox');if(!box||!s)return;
+ const offline=s.status==='offline';
+ if(offline){
+  box.innerHTML='<div style="font-size:9px;line-height:1.25"><b style="font-size:10px;color:#6b7280">💨 '+esc(s.name||'Stație PG')+(Number.isFinite(+s.elevationM)?' &nbsp; '+Math.round(+s.elevationM)+'m':'')+'</b><br><b style="color:#6b7280">Offline</b>'+(s.offlineReason?' · '+esc(s.offlineReason):'')+'<br>Vânt: <b>—</b><br>Direcție: —<br><span style="color:#666">Xpander / Paragliding România</span></div>';
+  box.style.display='block';return
+ }
+ const tm=s.time||'—';
+ const h=(pgHistory?.stations?.[String(s.id||'')]?.history||[]).slice(-20);
+ box.innerHTML='<div style="font-size:9px;line-height:1.25"><b style="font-size:10px">💨 '+esc(s.name||'Stație PG')+(Number.isFinite(+s.elevationM)?' &nbsp; '+Math.round(+s.elevationM)+'m':'')+'</b><br>Vânt: <b>'+(Number.isFinite(+s.windKmh)?Math.round(+s.windKmh)+' km/h':'—')+'</b>'+(Number.isFinite(+s.gustKmh)?' · rafală '+Math.round(+s.gustKmh)+' km/h':'')+'<br>Direcție: '+(Number.isFinite(+s.dir)?'<b>'+windCardinal(s.dir)+'</b> · '+Math.round(+s.dir)+'°':'—')+(Number.isFinite(+s.tempC)?' · 🌡️ '+(+s.tempC).toFixed(1)+' °C':'')+(Number.isFinite(+s.pressureHpa)?' · '+Math.round(+s.pressureHpa)+' hPa':'')+' · '+esc(tm)+(h.length>1?weatherGraph(h):'<br><span style="color:#666">Istoric PG · colectare la 15 minute.</span>')+'<br><span style="color:#666">Xpander / Paragliding România</span></div>';
+ box.style.display='block';
+}
+function clearSelectedPg(){selectedPgStation=null;const box=document.getElementById('aircraftinfobox');if(box){box.style.display='none';box.innerHTML=''}}
+function drawPgWeather(){
+ if(!airFullMap)return;
+ airPgLayers.forEach(x=>airFullMap.removeLayer(x));airPgLayers=[];
+ if(!weatherVisible)return;
+ for(const s of (pgStations||[])){
+  if(!Number.isFinite(+s.lat)||!Number.isFinite(+s.lon))continue;
+  const m=L.marker([+s.lat,+s.lon],{icon:weatherIcon(s.dir,s.windKmh,s.status==='offline'),zIndexOffset:890}).addTo(airFullMap);
+  m.on('click',async()=>{const id=String(s.id||s.name||'');if(selectedPgStation===id){clearSelectedPg();return}clearSelectedAircraft();selectedWeather=false;selectedAnmStation=null;selectedAzlr=null;selectedPgStation=id;if(s.status!=='offline')await loadPgStationHistory(id);showPgInfo(s)});
+  airPgLayers.push(m);
+ }
+}
+async function loadPgStationHistory(stationId){
+ try{
+  const base='https://ctr-brasov-pg-weather.danbrasov77.workers.dev';
+  const rh=await fetch(base+'/history?station='+encodeURIComponent(stationId),{cache:'no-store'});
+  if(!rh.ok)throw Error('HTTP '+rh.status);
+  const dh=await rh.json();if(!dh?.ok)throw Error(dh?.error||'PG history');
+  pgHistory.stations=pgHistory.stations||{};
+  pgHistory.stations[stationId]={history:(dh.history||[]).map(x=>({
+   t:anmHistoryTime(x),
+   windKmh:(x.wind_kmh!==null&&x.wind_kmh!==undefined)?+x.wind_kmh:null,
+   gustKmh:(x.gust_kmh!==null&&x.gust_kmh!==undefined)?+x.gust_kmh:null,
+   dir:(x.wind_dir!==null&&x.wind_dir!==undefined)?+x.wind_dir:null,
+   tempC:(x.temperature_c!==null&&x.temperature_c!==undefined)?+x.temperature_c:null,
+   pressureHpa:(x.pressure_hpa!==null&&x.pressure_hpa!==undefined)?+x.pressure_hpa:null
+  }))};
+ }catch(e){console.warn('Istoric PG D1 indisponibil',e)}
+}
+async function loadPgWeather(){
+ try{
+  const base='https://ctr-brasov-pg-weather.danbrasov77.workers.dev';
+  const rs=await fetch(base+'/stations',{cache:'no-store'});
+  if(!rs.ok)throw Error('HTTP '+rs.status);
+  const ds=await rs.json();if(!ds?.ok)throw Error(ds?.error||'PG stations');
+  const rows=Array.isArray(ds.stations)?ds.stations:[];
+  pgStations=rows.map(s=>({
+   id:s.station_id,
+   name:s.station_name,
+   lat:(s.latitude!==null&&s.latitude!==undefined)?+s.latitude:null,
+   lon:(s.longitude!==null&&s.longitude!==undefined)?+s.longitude:null,
+   elevationM:(s.elevation_m!==null&&s.elevation_m!==undefined)?+s.elevation_m:null,
+   windKmh:(s.wind_kmh==="-"?"-":((s.wind_kmh===null||s.wind_kmh===undefined)?null:+s.wind_kmh)),
+   gustKmh:(s.gust_kmh==="-"?"-":((s.gust_kmh===null||s.gust_kmh===undefined)?null:+s.gust_kmh)),
+   dir:(s.wind_dir==="-"?"-":((s.wind_dir===null||s.wind_dir===undefined)?null:+s.wind_dir)),
+   tempC:(s.temperature_c!==null&&s.temperature_c!==undefined)?+s.temperature_c:null,
+   pressureHpa:(s.pressure_hpa!==null&&s.pressure_hpa!==undefined)?+s.pressure_hpa:null,
+   status:s.weather_status||s.status||'ok',
+   offlineReason:s.offline_reason||null,
+   observedAt:s.observed_at,
+   time:s.observed_at?new Date(+s.observed_at).toLocaleTimeString('ro-RO',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit',second:'2-digit'}):null
+  }));
+  if(airFullMap&&document.getElementById('airmapfull')?.style.display==='block'){
+   drawPgWeather();
+   if(selectedPgStation){
+    const s=pgStations.find(x=>String(x.id||x.name||'')===selectedPgStation);
+    if(s)showPgInfo(s);else selectedPgStation=null
+   }
+  }
+ }catch(e){console.warn('Meteo Paragliding România indisponibil',e)}
+}
+function anmHistoryTime(x){
+ const v=x?.observed_at??x?.observedAt??x?.t??x?.time??null;
+ if(v===null||v===undefined)return NaN;
+ if(typeof v==='number'&&Number.isFinite(v))return v<1e12?v*1000:v;
+ if(/^\d+$/.test(String(v))){const n=Number(v);return n<1e12?n*1000:n}
+ const n=Date.parse(String(v));return Number.isFinite(n)?n:NaN;
+}
+function anmNum(v){if(v===null||v===undefined||v===''||v==='-')return null;const n=Number(v);return Number.isFinite(n)?n:null}
+function anmFresh(t){return Number.isFinite(t)&&Date.now()-t<=ANM_STALE_MS&&t<=Date.now()+5*60000}
+function anmOffline(s){return !anmFresh(s.observedAt)||s.windKmh===null||s.windKmh<0}
+function isGhimbav(s){return String(s.id||'')==='anm-brasov-ghimbav'||/BRASOV[\s-]+GHIMBAV/i.test(String(s.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,''))}
+function airportWindPreferred(){const w=weatherData?.current,s=weatherData?.station;return !!(w&&s&&anmNum(s.lat)!==null&&anmNum(s.lon)!==null&&anmNum(w.windKmh)!==null&&anmNum(w.windKmh)>=0&&anmFresh(anmHistoryTime(w)))}
+function ghimbavFallback(){return anmStations.find(s=>isGhimbav(s)&&s.lat!==null&&s.lon!==null)}
+function showAnmInfo(s){
+ const box=document.getElementById('aircraftinfobox');if(!box||!s)return;
+ const tm=Number.isFinite(s.observedAt)?new Date(s.observedAt).toLocaleString('ro-RO',{timeZone:'Europe/Bucharest',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+ const all=anmHistory?.stations?.[String(s.id||'')]?.history||[],cut=Date.now()-4*3600*1000,h=all.filter(x=>Number.isFinite(x.t)&&x.t>=cut);
+ const offline=anmOffline(s),fallback=isGhimbav(s)?'<br><b>Rezervă ANM · METAR LRBV indisponibil sau vechi</b>':'';
+ box.innerHTML='<div style="font-size:9px;line-height:1.25"><b style="font-size:10px">💨 '+esc(s.name||'Stație ANM')+(Number.isFinite(s.elevationM)?' &nbsp; '+Math.round(s.elevationM)+'m':'')+'</b>'+fallback+
+ (offline?'<br><b style="color:#6b7280">Date indisponibile sau vechi</b>':'')+
+ '<br>Vânt: <b>'+(Number.isFinite(s.windKmh)?Math.round(s.windKmh)+' km/h':'—')+'</b><br>Direcție: '+(Number.isFinite(s.dir)?'<b>'+windCardinal(s.dir)+'</b> · '+Math.round(s.dir)+'°':'—')+(Number.isFinite(s.tempC)?' · 🌡️ '+s.tempC.toFixed(1)+' °C':'')+(Number.isFinite(s.pressureHpa)?' · '+Math.round(s.pressureHpa)+' hPa':'')+'<br>Observat: '+tm+(h.length?weatherGraph(h):'<br><span style="color:#666">Istoric 4 h în curs de colectare.</span>')+'<br><span style="color:#666">ANM România</span></div>';
+ box.style.display='block';
+}
+async function loadAnmStationHistory(stationId){
+ try{
+  const r=await fetch('https://ctr-brasov-weather.danbrasov77.workers.dev/history?station='+encodeURIComponent(stationId),{cache:'no-store'});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const d=await r.json();if(!d?.ok)throw Error(d?.error||'history');
+  anmHistory.stations=anmHistory.stations||{};
+  anmHistory.stations[stationId]={history:(d.history||[]).map(x=>({
+   t:anmHistoryTime(x),
+   windKmh:anmNum(x.wind_kmh),
+   dir:anmNum(x.wind_dir),
+   tempC:anmNum(x.temperature_c),
+   pressureHpa:anmNum(x.pressure_hpa)
+  }))};
+ }catch(e){console.warn('Istoric ANM D1 indisponibil',e)}
+}
+function clearSelectedAnm(){selectedAnmStation=null;const box=document.getElementById('aircraftinfobox');if(box){box.style.display='none';box.innerHTML=''}}
+function drawAnmWeather(){
+ if(!airFullMap)return;
+ airAnmLayers.forEach(x=>airFullMap.removeLayer(x));airAnmLayers=[];
+ if(!weatherVisible)return;
+ for(const s of (anmStations||[])){
+  if(!Number.isFinite(s.lat)||!Number.isFinite(s.lon))continue;
+  if(isGhimbav(s)&&airportWindPreferred())continue;
+  const m=L.marker([s.lat,s.lon],{icon:weatherIcon(s.dir,s.windKmh,anmOffline(s)),zIndexOffset:880}).addTo(airFullMap);
+  m.on('click',async()=>{const id=String(s.id||s.name||'');if(selectedAnmStation===id){clearSelectedAnm();return}clearSelectedAircraft();selectedWeather=false;selectedAnmStation=id;await loadAnmStationHistory(id);if(selectedAnmStation===id)showAnmInfo(s)});
+  airAnmLayers.push(m);
+ }
+}
+async function loadAnmWeather(){
+ try{
+  let d=null;
+  try{
+   const r=await fetch('https://ctr-brasov-weather.danbrasov77.workers.dev/stations?scope=ro',{cache:'no-store'});
+   if(r.ok){const x=await r.json();if(x?.ok&&x.scope==='ro'&&Array.isArray(x.stations)&&x.stations.length)d=x}
+  }catch(e){}
+  if(!d){
+   // During rollout or an upstream outage, retain the last national set.
+   if(anmStations.length>30){drawAnmWeather();return}
+   const r=await fetch('https://ctr-brasov-weather.danbrasov77.workers.dev/stations',{cache:'no-store'});
+   if(!r.ok)throw Error('HTTP '+r.status);
+   const x=await r.json();if(!x?.ok)throw Error(x?.error||'ANM');d=x
+  }
+  anmStations=(d.stations||[]).map(s=>({
+   id:s.id||s.station_id,
+   name:s.name||s.station_name,
+   lat:anmNum(s.lat??s.latitude),
+   lon:anmNum(s.lon??s.longitude),
+   elevationM:anmNum(s.elevationM??s.elevation_m)??ANM_ELEVATIONS[String(s.id||s.station_id||'')]??null,
+   windKmh:anmNum(s.windKmh??s.wind_kmh),
+   dir:anmNum(s.dir??s.wind_dir),
+   tempC:anmNum(s.tempC??s.temperature_c),
+   pressureHpa:anmNum(s.pressureHpa??s.pressure_hpa),
+   observedAt:anmHistoryTime(s)
+  })).filter(s=>s.id&&s.lat!==null&&s.lon!==null);
+  const meteoBtn=document.getElementById('meteobtn');
+  if(meteoBtn)meteoBtn.title=d.scope==='ro'?'ANM România: '+anmStations.length+' stații':'ANM: doar stațiile locale (colectarea națională în așteptare)';
+  if(airFullMap&&document.getElementById('airmapfull')?.style.display==='block'){
+   drawAnmWeather();drawWeather();
+   if(selectedAnmStation){
+    await loadAnmStationHistory(selectedAnmStation);
+    const s=anmStations.find(x=>String(x.id||x.name||'')===selectedAnmStation);
+    if(s&&!(isGhimbav(s)&&airportWindPreferred()))showAnmInfo(s);else clearSelectedAnm()
+   }
+  }
+ }catch(e){console.warn('Stații ANM indisponibile',e)}
+}
+function clearSelectedAircraft(){selectedAircraftHex=null;if(airTrailLayer&&airFullMap){airFullMap.removeLayer(airTrailLayer);airTrailLayer=null}updateSelectedAircraftInfo(null)}
+function showAzlrInfo(z){
+ const box=document.getElementById('aircraftinfobox');if(!box||!z)return;
+ selectedAzlr=z;selectedAircraftHex=null;selectedWeather=false;selectedAnmStation=null;selectedPgStation=null;
+ if(airTrailLayer&&airFullMap){airFullMap.removeLayer(airTrailLayer);airTrailLayer=null}
+ const o=zoneOpen(z),n=notamData?.zones?.[z]||{},xc=xcData?.zones?.[z]||{},live=(xc.live||[]).length,landed=(xc.landed||[]).length;
+ const limits=(n.lower&&n.upper)?n.lower+' – '+n.upper:(z==='AZLR1'?'GND – FL090':z==='AZLR2'?'GND – FL060':'GND – FL050');
+ const nt=n.notam?'<br>NOTAM: <b>'+esc(n.notam)+'</b>':'<br>NOTAM: —';
+ const interval=n.notam?'<br>Interval: '+notamInterval(n.from,n.to):'';
+ const sched=n.schedule?'<br>Program: '+esc(n.schedule):'';
+ const desc=n.description?'<div style="margin-top:6px;padding-top:5px;border-top:1px solid #e5e7eb"><b>Text NOTAM:</b><div style="margin-top:3px;max-height:78px;overflow:auto;font-size:9px;line-height:1.3;color:#374151">'+esc(n.description)+'</div></div>':'';
+ box.innerHTML='<div style="font-size:10px;line-height:1.35"><b style="font-size:12px">🗺️ '+esc(z)+'</b><br><b style="color:'+(o?'#159447':'#2563eb')+'">'+(o?'🟢 DESCHIS':'🔵 ÎNCHIS')+'</b><br>Limite: <b>'+esc(limits)+'</b>'+nt+interval+sched+'<br>🪂 Piloți: <b>'+live+'</b> live / '+landed+' aterizați'+desc+'</div>';
+ box.style.display='block';
+}
+function clearSelectedAzlr(){selectedAzlr=null;const box=document.getElementById('aircraftinfobox');if(box){box.style.display='none';box.innerHTML=''}}
+
+function updateSelectedAircraftInfo(a){
+ const box=document.getElementById('aircraftinfobox');if(!box)return;
+ if(!a){box.style.display='none';box.innerHTML='';return}
+ const ft=Number.isFinite(+a.alt_geom)?+a.alt_geom:(Number.isFinite(+a.alt_baro)?+a.alt_baro:NaN),
+ alt=Number.isFinite(ft)?Math.round(ft*.3048):null,
+ kmh=Number.isFinite(+a.gs)?Math.round(+a.gs*1.852):null,
+ dist=Number.isFinite(+a.dst)?Math.round(+a.dst*1.852):null,
+ name=(a.flight||a.r||a.hex||'Aeronavă').trim(),typ=a.t||a.desc||'',az=aircraftAzlr(a),cls=aircraftClass(a);
+ box.innerHTML='<b>'+cls.emoji+' '+esc(name)+(typ?' · '+esc(typ):'')+(alt!=null?' · '+alt.toLocaleString('ro-RO')+' m':'')+'</b><br><span style="color:#6b7280">'+cls.label+'</span><br>'+(a.r&&a.r!==name?'Reg: '+esc(a.r)+'<br>':'')+(az?'<b style="color:#d9363e">⚠️ ÎN '+esc(az)+'</b><br>':'')+'Alt: '+(alt??'—')+' m ASL<br>Viteză: '+(kmh??'—')+' km/h<br>Distanță: '+(dist??'—')+' km<br>Track: '+(Number.isFinite(+a.track)?Math.round(+a.track)+'°':'—')+'<br><b>Traiect LIVE</b>';
+ box.style.display='block';
+}
+function drawFullAircraft(){
+ if(!airFullMap)return;
+ drawAirspace(airFullMap,airFullAirspace);drawFullRestrictions();
+ airFullLayers.forEach(x=>airFullMap.removeLayer(x));airFullLayers=[];
+ for(const a of (window.__aircraft100km||[])){if(Number.isFinite(+a.lat)&&Number.isFinite(+a.lon)){const tr=Number.isFinite(+a.track)?+a.track:0,ft=Number.isFinite(+a.alt_geom)?+a.alt_geom:(Number.isFinite(+a.alt_baro)?+a.alt_baro:NaN),alt=Number.isFinite(ft)?Math.round(ft*.3048):null,kmh=Number.isFinite(+a.gs)?Math.round(+a.gs*1.852):null,name=(a.flight||a.r||a.hex||'Aeronavă').trim(),typ=a.desc||a.t||'',dist=Number.isFinite(+a.dst)?Math.round(+a.dst*1.852):null,az=aircraftAzlr(a),clr=az?'#d9363e':'#111',icon=aircraftIcon(a,tr,clr,26);const m=L.marker([+a.lat,+a.lon],{icon}).addTo(airFullMap);m.on('click',()=>{const h=String(a.hex||'').toLowerCase();if(String(selectedAircraftHex||'').toLowerCase()===h){clearSelectedAircraft();return}selectedWeather=false;selectedAnmStation=null;selectedPgStation=null;selectedAzlr=null;showAircraftTrail(h);updateSelectedAircraftInfo(a)});airFullLayers.push(m)}}if(selectedAircraftHex){showAircraftTrail(selectedAircraftHex);const sa=(window.__aircraft100km||[]).find(x=>String(x.hex||'').toLowerCase()===String(selectedAircraftHex).toLowerCase());updateSelectedAircraftInfo(sa||null)}else if(selectedWeather)showWeatherInfo();else if(selectedAnmStation){const sw=(anmStations||[]).find(x=>String(x.id||x.name||'')===selectedAnmStation);if(sw)showAnmInfo(sw);else updateSelectedAircraftInfo(null)}else if(selectedPgStation){const sp=(pgStations||[]).find(x=>String(x.id||x.name||'')===selectedPgStation);if(sp)showPgInfo(sp);else updateSelectedAircraftInfo(null)}else if(selectedAzlr)showAzlrInfo(selectedAzlr);else updateSelectedAircraftInfo(null);drawFullPilots();drawWeather();drawAnmWeather();drawPgWeather();
+}
+let windLegendTimer=null;
+function hideWindLegend(){
+ clearTimeout(windLegendTimer);windLegendTimer=null;
+ document.getElementById('windlegend').style.display='none';
+}
+function showWindLegend(){
+ hideWindLegend();
+ if(!weatherVisible)return;
+ document.getElementById('windlegend').style.display='block';
+ windLegendTimer=setTimeout(hideWindLegend,3000);
+}
+document.getElementById('airprobe').onclick=()=>{const w=document.getElementById('airmapfull');w.style.display='block';showWindLegend();if(!airFullMap){airFullMap=L.map('airmap').setView([45.6579,25.6012],8);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(airFullMap);L.circle([45.6579,25.6012],{radius:AIRCRAFT_RADIUS_KM*1000,fill:false,weight:1}).addTo(airFullMap)}setTimeout(()=>{airFullMap.invalidateSize();drawFullAircraft()},50)};
+function tomorrowAzlrItems(d){
+ const out=[];
+ for(const [z,x] of Object.entries(d?.zones||{})){
+  if(!x?.notam||!POLYS?.[z])continue;
+  const pts=POLYS[z].split('-').map(ll).filter(Boolean);
+  if(pts.length<3)continue;
+  out.push({
+   notam:x.notam,
+   from:x.from||null,
+   to:x.to||null,
+   schedule:null,
+   lower:x.lower||'GND',
+   upper:x.upper||'—',
+   description:z+' – NOTAM GLD pentru mâine',
+   severity:'orange',
+   shape:{type:'polygon',points:pts},
+   _azlrTomorrow:true
+  });
+ }
+ return out;
+}
+const restrictionFeeds={today:{},tomorrow:{},azlrTomorrow:{}};
+const restrictionSourceMaxAge=45*60*1000;
+const restrictionClock=new Intl.DateTimeFormat('ro-RO',{timeZone:'UTC',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+
+function restrictionDate(offset=0){
+ const p=parts(new Date());
+ return new Date(Date.UTC(+p.year,+p.month-1,+p.day+offset)).toISOString().slice(0,10);
+}
+function restrictionFeedView(key){
+ const state=restrictionFeeds[key],expected=restrictionDate(key==='today'?0:1);
+ if(state.date!==expected)return {kind:'loading',data:null,checked:NaN};
+ if(!state.data)return {kind:state.failed?'unavailable':'loading',data:null,checked:NaN};
+ const checked=Date.parse(state.data.checkedAt||state.data.cache?.checkedAt||'');
+ const stale=state.failed||state.data.cache?.stale===true||(Number.isFinite(checked)&&Date.now()-checked>restrictionSourceMaxAge);
+ return {kind:stale?'stale':!Number.isFinite(checked)?'undated':'ok',data:state.data,checked};
+}
+function restrictionFeedLabel(view){
+ const when=Number.isFinite(view.checked)?restrictionClock.format(view.checked)+' UTC':'';
+ switch(view.kind){
+  case 'loading': return 'se încarcă…';
+  case 'unavailable': return 'date indisponibile';
+  case 'stale': return 'date vechi'+(when?' (sursă: '+when+')':'');
+  case 'undated': return 'ora datelor necunoscută';
+  default: return 'sursă: '+when;
+ }
+}
+function applyRestrictionDay(){
+ const today=restrictionFeedView('today'),tomorrow=restrictionFeedView('tomorrow'),azlr=restrictionFeedView('azlrTomorrow');
+ restrictionData=notamTomorrowMode
+  ? {items:[...(tomorrow.data?.items||[]),...tomorrowAzlrItems(azlr.data||{zones:{}})]}
+  : today.data||{items:[]};
+ const button=document.getElementById('notamtomorrowbtn');
+ if(button){
+  button.textContent=notamTomorrowMode?'📅 NOTAM mâine ✓':'📅 NOTAM mâine';
+  button.setAttribute('aria-pressed',String(notamTomorrowMode));
+ }
+ const todayStatus=document.getElementById('restrictiontodaystatus'),tomorrowStatus=document.getElementById('restrictiontomorrowstatus');
+ if(todayStatus)todayStatus.textContent='Azi: '+restrictionFeedLabel(today);
+ if(tomorrowStatus){
+  const parts=[restrictionFeedLabel(tomorrow),restrictionFeedLabel(azlr)];
+  tomorrowStatus.textContent='Mâine: '+(parts[0]===parts[1]?parts[0]:'restricții: '+parts[0]+'; AZLR: '+parts[1]);
+ }
+ const banner=document.getElementById('restrictionalert');
+ if(banner){
+  const now=Date.now();
+  const active=(today.data?.items||[]).filter(x=>{const a=Date.parse(x.fromIso||''),b=Date.parse(x.toIso||'');return Number.isFinite(a)&&Number.isFinite(b)&&now>=a&&now<=b});
+  const ids=active.map(x=>x.notam).filter(Boolean);
+  const items=active.length?'⚠️ Restricții active în datele primite: '+active.length+(ids.length?' ('+ids.join(', ')+')':''):'';
+  const warning=today.kind==='ok'?'':'NOTAM azi: '+restrictionFeedLabel(today)+'.';
+  banner.textContent=[warning,items].filter(Boolean).join(' ');
+  banner.classList.toggle('show',!!banner.textContent);
+ }
+ if(airFullMap&&document.getElementById('airmapfull')?.style.display==='block')drawFullRestrictions();
+}
+async function refreshRestrictionFeed(key,path,isValid){
+ const day=key==='today'?'today':'tomorrow',date=restrictionDate(day==='today'?0:1);
+ const existing=restrictionFeeds[key];
+ if(existing.pending&&existing.date===date)return;
+ const state=restrictionFeeds[key]=existing.date===date?{...existing,pending:true}:{date,pending:true};
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+ try{
+  const url=new URL(path,'https://ctr-brasov-notam.danbrasov77.workers.dev');
+  if(day==='tomorrow')url.searchParams.set('day','tomorrow');
+  url.searchParams.set('ts',Date.now());
+  const r=await fetch(url,{cache:'no-store',signal:controller.signal});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const data=await r.json();
+  if(!data?.ok||!isValid(data)||[data.date,data.cache?.dayKey].some(v=>v!=null&&v!==date)||(data.day!=null&&data.day!==day)){
+   throw Error('Răspuns NOTAM incomplet sau pentru altă zi');
+  }
+  state.data=data;
+  state.failed=false;
+ }catch(e){
+  state.failed=true;
+  console.warn('Date NOTAM indisponibile:',key,e);
+ }finally{
+  clearTimeout(timeout);
+  state.pending=false;
+  if(restrictionFeeds[key]===state)applyRestrictionDay();
+ }
+}
+function loadRestrictions(){
+ applyRestrictionDay();
+ return Promise.all([
+  refreshRestrictionFeed('today','/restrictions',d=>Array.isArray(d.items)),
+  refreshRestrictionFeed('tomorrow','/restrictions',d=>Array.isArray(d.items)),
+  refreshRestrictionFeed('azlrTomorrow','/notams',d=>d.zones&&typeof d.zones==='object'&&!Array.isArray(d.zones))
+ ]);
+}
+loadRestrictions();setInterval(loadRestrictions,60000);
+function updateNotamButtons(){const r=document.getElementById('notamredbtn'),o=document.getElementById('notamorangebtn'),q=document.getElementById('notamcorrbtn');if(r)r.textContent='⛔ Restricții'+(notamRedVisible?' ✓':'');if(o)o.textContent='⚠️ Avertizări'+(notamOrangeVisible?' ✓':'');if(q)q.textContent='🛣️ Coridoare'+(notamCorrVisible?' ✓':'')}
+document.getElementById('notamredbtn').onclick=()=>{notamRedVisible=!notamRedVisible;updateNotamButtons();drawFullRestrictions()};
+document.getElementById('notamorangebtn').onclick=()=>{notamOrangeVisible=!notamOrangeVisible;updateNotamButtons();drawFullRestrictions()};
+document.getElementById('notamcorrbtn').onclick=()=>{notamCorrVisible=!notamCorrVisible;updateNotamButtons();drawFullRestrictions()};
+document.getElementById('notamtomorrowbtn').onclick=()=>{notamTomorrowMode=!notamTomorrowMode;applyRestrictionDay()};
+document.getElementById('meteobtn').onclick=()=>{weatherVisible=!weatherVisible;if(!weatherVisible)hideWindLegend();document.getElementById('meteobtn').textContent='💨 Meteo'+(weatherVisible?' ✓':'');if(!weatherVisible){if(selectedWeather)clearSelectedWeather();if(selectedAnmStation)clearSelectedAnm();if(selectedPgStation)clearSelectedPg()}drawWeather();drawAnmWeather();drawPgWeather()};
+updateNotamButtons();
+loadWeather();setInterval(loadWeather,120000);
+loadAnmWeather();setInterval(loadAnmWeather,60000);
+loadPgWeather();setInterval(loadPgWeather,60000);
+document.getElementById('aircraftinfobox').onclick=()=>{if(selectedWeather)clearSelectedWeather();else if(selectedAnmStation)clearSelectedAnm();else if(selectedPgStation)clearSelectedPg();else if(selectedAzlr)clearSelectedAzlr();else clearSelectedAircraft()};
+document.getElementById('airmapclose').onclick=()=>{hideWindLegend();document.getElementById('airmapfull').style.display='none';};
+document.getElementById('wsprobe').onclick=()=>window.open('https://www.xcontest.org/world/en/flights/live/:fp','_blank');
+</script>
+<script>
+(async function(){
+ const e=document.getElementById('wsprobe'),key='bjIsOZnTlI5ktxO7uGTmJyfxBIonEtrwFPIaePVPPcAKj9YNlrm2TItjePlPySkD',enc=new TextEncoder(),flights=new Map(),statics=new Map();
+ let got=false,w=null,reconnectTimer=null,generation=0;
+ const inside=(lat,lon,p)=>{let q=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const yi=p[i][0],xi=p[i][1],yj=p[j][0],xj=p[j][1];if(((yi>lat)!=(yj>lat))&&(lon<(xj-xi)*(lat-yi)/(yj-yi)+xi))q=!q}return q};
+ const polygons=Object.fromEntries(Object.entries(POLYS).map(([z,s])=>[z,s.split('-').map(ll).filter(Boolean)]));
+ const refresh=()=>{const live=[],landed=[];for(const [uuid,f] of flights){const x=f?.lastFix;if(!x)continue;const s=statics.get(uuid)||{},p={uuid,name:s.user?.fullname||null,username:s.user?.username||null,lon:x[0],lat:x[1],alt:x[2],time:x[3]?.t||null};(f?.landed?landed:live).push(p)}
+  for(const z of ['AZLR1','AZLR2','AZLR3']){const a=live.filter(p=>inside(p.lat,p.lon,polygons[z])),b=landed.filter(p=>inside(p.lat,p.lon,polygons[z]));xcData.zones[z]={live:a,landed:b};const el=document.querySelector('[data-live="'+z+'"]');el.textContent='👥 '+a.length+'/'+b.length;el.title='LIVE: '+a.length+' · aterizați: '+b.length}
+  const C={lat:45.6579,lon:25.6012},R=6371,rr=x=>x*Math.PI/180,dk=p=>{const a=rr(p.lat-C.lat),b=rr(p.lon-C.lon),h=Math.sin(a/2)**2+Math.cos(rr(p.lat))*Math.cos(rr(C.lat))*Math.sin(b/2)**2;return 2*R*Math.asin(Math.sqrt(h))};xcData.nearbyLive=live.filter(p=>dk(p)<=50);xcData.nearbyLanded=landed.filter(p=>dk(p)<=50);
+  const total=flights.size,RO=[[48.27,26.62],[47.95,24.98],[47.73,22.86],[46.62,20.25],[45.75,20.25],[44.68,21.36],[43.62,22.66],[43.75,24.99],[43.65,26.08],[44.17,28.65],[45.18,29.67],[45.45,28.20],[46.00,28.23],[46.67,28.10],[47.30,27.60],[48.27,26.62]],rl=live.filter(p=>inside(p.lat,p.lon,RO)),rd=landed.filter(p=>inside(p.lat,p.lon,RO));e.innerHTML='🪂 XContest LIVE 🇷🇴 ✓<br><span style="font-size:9px;font-weight:700;color:#6b7280">'+rl.length+' în aer / '+rd.length+' aterizați</span>';e.style.color='#2563EB';e.title='TEST România: resincronizare automată 90 s; total sesiune='+total;got=true;
+  if(openMapZone){const z=openMapZone;openMapZone=null;showMap(z)}if(airFullMap&&document.getElementById('airmapfull')?.style.display==='block')drawFullPilots()
+ };
+ const k=await crypto.subtle.importKey('raw',enc.encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ const connect=()=>{
+  const myGen=++generation;
+  if(reconnectTimer){clearTimeout(reconnectTimer);reconnectTimer=null}
+  if(w){try{w.onclose=null;w.onerror=null;w.close()}catch(_){}}
+  flights.clear();statics.clear();got=false;refresh();
+  let first=true;
+  try{
+   w=new WebSocket('wss://live2.xcontest.org/websock/webclient');w.binaryType='arraybuffer';
+   w.onmessage=async ev=>{if(myGen!==generation)return;try{let raw=ev.data instanceof ArrayBuffer?ev.data:await ev.data.arrayBuffer();if(first){first=false;w.send(await crypto.subtle.sign('HMAC',k,raw));w.send(JSON.stringify({tag:'WebFilterContest',contest:'live9999',staticInfos:true}));w.send(JSON.stringify({tag:'WebFollow',contents:[]}));e.innerHTML='🪂 XContest LIVE<br><span style="font-size:9px;font-weight:700;color:#6b7280">resincronizare…</span>';return}
+    let b=new Uint8Array(raw),txt;if(b[0]===31&&b[1]===139&&window.DecompressionStream){const ds=new DecompressionStream('gzip');txt=await new Response(new Blob([raw]).stream().pipeThrough(ds)).text()}else txt=new TextDecoder().decode(raw);
+    const m=JSON.parse(txt);if(m.tag==='LiveFlightInfos'&&m.info){for(const [u,v] of Object.entries(m.info))flights.set(u,v);window.__xcLastInfo=m.info;window.__xcFlights=flights;w.send(JSON.stringify({tag:'WebRequestInfo',contents:Object.keys(m.info)}));refresh()}if(m.tag==='LiveStaticInfos'&&m.static){for(const [u,v] of Object.entries(m.static))statics.set(u,v);refresh()}
+   }catch(_){}};
+   w.onerror=()=>{if(myGen!==generation)return;if(!got){e.innerHTML='🪂 XContest LIVE<br><span style="font-size:9px;font-weight:700;color:#c0392b">reconectare…</span>';e.style.color='#c0392b'}};
+   w.onclose=()=>{if(myGen!==generation)return;reconnectTimer=setTimeout(connect,5000)};
+  }catch(_){e.innerHTML='🪂 XContest LIVE<br><span style="font-size:9px;font-weight:700;color:#c0392b">eroare conexiune ✕</span>';e.style.color='#c0392b';reconnectTimer=setTimeout(connect,5000)}
+ };
+ connect();
+ setInterval(connect,90000);
+})();
+</script>
+<script>
+(async function(){
+ async function loadSharedAircraftTrails(){
+  try{
+   const r=await fetch('https://ctr-brasov-aircraft-live.danbrasov77.workers.dev/live?ts='+Date.now(),{cache:'no-store'});
+   if(!r.ok)throw Error('HTTP '+r.status);
+   const j=await r.json(),d=j?.aircraft||{};
+   aircraftTrails.clear();
+   for(const [hex,v] of Object.entries(d)){
+    const pts=(v?.points||[])
+      .filter(p=>Number.isFinite(+p.lat)&&Number.isFinite(+p.lon))
+      .sort((a,b)=>(+a.t||0)-(+b.t||0))
+      .map(p=>({lat:+p.lat,lon:+p.lon,altM:Number.isFinite(+p.altM)?+p.altM:null}));
+    if(pts.length)aircraftTrails.set(hex.toLowerCase(),pts);
+   }
+   if(selectedAircraftHex){
+    const h=String(selectedAircraftHex).toLowerCase();
+    if(!aircraftTrails.has(h)){
+     selectedAircraftHex=null;
+     if(airTrailLayer&&airFullMap){airFullMap.removeLayer(airTrailLayer);airTrailLayer=null}
+    }else if(airFullMap&&document.getElementById('airmapfull')?.style.display==='block'){
+     showAircraftTrail(h);
+    }
+   }
+  }catch(err){
+   console.warn('Cloudflare aircraft trails unavailable',err);
+  }
+ }
+ await loadSharedAircraftTrails();
+ setInterval(loadSharedAircraftTrails,15000);
+})();
+</script>
+<script>
+(async function(){
+ const e=document.getElementById('airprobe'),LAT=45.6579,LON=25.6012,NM=54; // ~100 km
+ const load=async()=>{
+  try{
+   const r=await fetch('https://ctr-brasov-aircraft.vercel.app/api/aircraft',{cache:'no-store',mode:'cors'});
+   if(!r.ok)throw Error('HTTP '+r.status);
+   const d=await r.json(),a=(d.ac||d.aircraft||[]).filter(x=>{
+    const ft=Number.isFinite(+x.alt_geom)?+x.alt_geom:(Number.isFinite(+x.alt_baro)?+x.alt_baro:NaN);
+    const ground=x.alt_baro==='ground'||x.r==='TWR'||x.t==='TWR';
+    const distKm=Number.isFinite(+x.dst)?+x.dst*1.852:Infinity;return !ground&&Number.isFinite(ft)&&ft<16404&&distKm<=AIRCRAFT_RADIUS_KM;
+   });
+   window.__aircraft100km=a;window.__aircraft75hex=new Set(a.map(x=>String(x.hex||'').toLowerCase()));
+   if(selectedAircraftHex&&!window.__aircraft75hex.has(String(selectedAircraftHex).toLowerCase())){selectedAircraftHex=null;if(airTrailLayer&&airFullMap){airFullMap.removeLayer(airTrailLayer);airTrailLayer=null}updateSelectedAircraftInfo(null)}
+   if(openMapZone&&document.getElementById('mapbox')?.classList.contains('show'))drawAircraft();
+   if(document.getElementById('airmapfull')?.style.display==='block')drawFullAircraft();
+   e.innerHTML='✈️ Avioane LIVE<br><span style="font-size:9px;font-weight:700;color:#6b7280">&lt;5000 m · 75 km: '+a.length+'</span>';
+   e.style.color='#2563EB';
+   e.title=a.map(x=>(x.flight||x.r||x.hex||'—').trim()+' · '+Math.round(((+x.alt_geom||+x.alt_baro)||0)*0.3048)+' m').slice(0,20).join('\n');
+  }catch(err){e.innerHTML='✈️ Avioane LIVE<br><span style="font-size:9px;font-weight:700;color:#c0392b">date indisponibile</span>';e.style.color='#c0392b'}
+ };
+ await load();setInterval(load,15000);
+})();
+</script>
+<script>
+(function(){
+
+function weatherFields(raw) {
+  const tokens=String(raw||'').trim().toUpperCase().split(/\s+/);
+  const fields={};
+  if(tokens.includes('CAVOK')) return {vis:10000,ceil:Infinity};
+  for(let i=0;i<tokens.length;i++){
+    const t=tokens[i];
+    if(/^\d{4}$/.test(t) && fields.vis===undefined) fields.vis=t==='9999'?10000:+t;
+    else if(t==='////' && fields.vis===undefined) fields.vis=null;
+    else if(/^(?:P|M)?(?:\d+|\d+\/\d+)SM$/.test(t) && fields.vis===undefined){
+      let n=t.replace(/SM$/,'').replace(/^[PM]/,'');
+      let v=n.includes('/')?Number(n.split('/')[0])/Number(n.split('/')[1]):+n;
+      if(n.includes('/')&&/^\d+$/.test(tokens[i-1]||''))v+=+tokens[i-1];
+      fields.vis=Number.isFinite(v)?v*1609.344:null;
+    }
+  }
+  const sky=tokens.filter(t=>/^(?:FEW|SCT|BKN|OVC|VV)(?:\d{3}|\/{3})(?:CB|TCU|\/\/\/)?$/.test(t));
+  const ceilings=sky.filter(t=>/^(BKN|OVC|VV)/.test(t));
+  if(ceilings.length){
+    const heights=ceilings.map(t=>t.match(/\d{3}/)?.[0]);
+    fields.ceil=heights.some(x=>x===undefined)?null:Math.min(...heights.map(x=>+x*100));
+  } else if(sky.length||tokens.some(t=>/^(NSC|NCD|SKC|CLR)$/.test(t))) fields.ceil=Infinity;
+  return fields;
+}
+function classify(f) {
+ const v=f.vis,c=f.ceil;
+ const vs=typeof v==='number'&&Number.isFinite(v),cs=typeof c==='number'&&!Number.isNaN(c);
+ const rV=!vs?null:v<1609.344?3:v<3*1609.344?2:v<=5*1609.344?1:0;
+ const rC=!cs?null:c<500?3:c<1000?2:c<=3000?1:0;
+ const rank=Math.max(rV??0,rC??0),reasons=[];
+ if(rV>0)reasons.push('Viz. '+(v<1000?Math.round(v)+' m':(v/1000).toLocaleString('ro-RO',{maximumFractionDigits:1})+' km'));
+ if(rC>0)reasons.push('Plafon '+Math.round(c*.3048)+' m AGL');
+ return {rank,category:rank?['VFR','MVFR','IFR','LIFR'][rank]:vs&&cs?'VFR':'NECUNOSCUT',known:vs&&cs,reasons};
+}
+function airportObservation(raw) {
+ const text=String(raw||'').trim().toUpperCase().split(/\b(?:NOSIG|BECMG|TEMPO|RMK)\b/)[0].replace(/=/g,' ');
+ const tokens=text.split(/\s+/),f=weatherFields(text);
+ const num=x=>x.toLocaleString('ro-RO',{maximumFractionDigits:1,useGrouping:false});
+ const out={vis:'—',wind:'—',cloud:'—',temp:'—',dew:'—',qnh:'—'};
+ const metres=x=>x<1000?Math.round(x)+' m':num(x/1000)+' km';
+ if(tokens.includes('CAVOK')||tokens.includes('9999'))out.vis='≥ 10 km';
+ else if(tokens.includes('0000'))out.vis='< 50 m';
+ else if(typeof f.vis==='number'&&Number.isFinite(f.vis)){
+   const sm=tokens.find(x=>/^(?:P|M)?(?:\d+|\d+\/\d+)SM$/.test(x))||'';
+   out.vis=(sm.startsWith('P')?'> ':sm.startsWith('M')?'< ':'')+metres(f.vis);
+ }
+ const w=tokens.map(t=>t.match(/^(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?(KT|MPS|KMH)$/)).find(Boolean);
+ if(w){
+   const speed=+w[2],mult=w[4]==='KT'?1.852:w[4]==='MPS'?3.6:1,dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSV','SV','VSV','V','VNV','NV','NNV'];
+   const direction=w[1]==='VRB'?'Variabil':+w[1]<=360?dirs[Math.round(+w[1]/22.5)%16]:'—';
+   const range=tokens.find(t=>/^\d{3}V\d{3}$/.test(t));
+   out.wind=speed===0&&w[1]==='000'&&!w[3]?'Calm · 0 km/h':direction+' · '+num(speed*mult)+' km/h'+(w[3]?' · rafale '+num(+w[3]*mult)+' km/h':'')+(range?' · '+range.replace('V','°–')+'°':'');
+ }
+ const clouds=tokens.map(t=>t.match(/^(FEW|SCT|BKN|OVC|VV)(\d{3}|\/{3})(CB|TCU|\/{3})?$/)).filter(Boolean);
+ if(clouds.length){
+   out.cloud=clouds.map(c=>c[1]+(c[3]==='CB'||c[3]==='TCU'?' '+c[3]:'')+' '+(c[2]==='///'?'—':Math.round(+c[2]*100*.3048)+' m')).join(' / ')+(clouds.some(c=>c[2]!=='///')?' AGL':'');
+ } else if(tokens.includes('CAVOK'))out.cloud='Fără nori semnificativi (CAVOK)';
+ else if(tokens.includes('NSC'))out.cloud='Fără nori semnificativi (NSC)';
+ else if(tokens.includes('NCD'))out.cloud='Niciun nor detectat (NCD)';
+ else if(tokens.includes('SKC'))out.cloud='Cer senin (SKC)';
+ else if(tokens.includes('CLR'))out.cloud='Fără nori raportați (CLR)';
+ const td=tokens.map(t=>t.match(/^(M?\d{2}|\/\/)\/(M?\d{2}|\/{0,2})$/)).find(Boolean);
+ const temp=x=>!x||x.includes('/')?'—':(x.startsWith('M')?'−':'')+String(+x.replace(/^M/,''))+'°C';
+ if(td){out.temp=temp(td[1]);out.dew=temp(td[2]);}
+ const q=tokens.map(t=>t.match(/^([QA])(\d{4})$/)).find(Boolean);
+ if(q)out.qnh=q[1]==='Q'?+q[2]+' hPa':'≈ '+Math.round(+q[2]/100*33.8638866667)+' hPa';
+ return out;
+}
+function dayHour(token,ref){
+ const m=String(token).match(/^(\d{2})(\d{2})(\d{2})?$/);
+ if(!m)return NaN;
+ const d=+m[1],h=+m[2],min=+(m[3]||0);
+ if(d<1||d>31||h>24||min>59||(h===24&&min))return NaN;
+ const r=new Date(ref),opts=[];
+ for(let i=-1;i<=1;i++){
+   const t=new Date(Date.UTC(r.getUTCFullYear(),r.getUTCMonth()+i,d));
+   if(t.getUTCDate()===d)opts.push(+t+(h*60+min)*60000);
+ }
+ return opts.sort((a,b)=>Math.abs(a-ref)-Math.abs(b-ref))[0]??NaN;
+}
+function tafPeriods(report){
+ const raw=String(report?.rawTAF||'').trim().toUpperCase().replace(/=/g,' ').replace(/\s+/g,' ');
+ const issue=Number(report?.reportTimestamp);
+ if(!Number.isFinite(issue)||/\b(?:CNL|NIL)\b/.test(raw))return null;
+ const h=raw.match(/\bLRBV\s+(?:(?:AMD|COR)\s+)?\d{6}Z\s+(\d{4})\/(\d{4})\s+(.+)/);
+ if(!h)return null;
+ const start=dayHour(h[1],issue),end=dayHour(h[2],start+12*3600000);
+ if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end-start>36*3600000)return null;
+ // Each change group must be identified, and prevailing weather must cover the entire window.
+ const pattern=/\b(FM\d{6}|BECMG\s+\d{4}\/\d{4}|TEMPO\s+\d{4}\/\d{4}|PROB(?:30|40)(?:\s+TEMPO)?\s+\d{4}\/\d{4})\b/g;
+ const body=h[3].split(/\bRMK\b/)[0],matches=[...body.matchAll(pattern)];
+ const base=body.slice(0,matches[0]?.index??body.length);
+ if(/\b(?:FM\d*|BECMG|TEMPO|PROB\d*|INTER)\b/.test(base))return null;
+ let state=weatherFields(base),cursor=start;
+ const permanent=[],conditional=[];
+ for(let i=0;i<matches.length;i++){
+   const m=matches[i],header=m[0],slice=body.slice(m.index+header.length,matches[i+1]?.index??body.length);
+   if(/\b(?:FM\d*|BECMG|TEMPO|PROB\d*|INTER)\b/.test(slice))return null;
+   const f=weatherFields(slice),fm=header.startsWith('FM');
+   let a,b;
+   if(fm){a=dayHour(header.slice(2),start);b=a;}
+   else {
+     const q=header.match(/(\d{4})\/(\d{4})$/);
+     a=dayHour(q[1],start);b=dayHour(q[2],a+6*3600000);
+   }
+   if(!Number.isFinite(a)||!Number.isFinite(b)||a<start||b>end||(!fm&&b<=a)||a>=end)return null;
+   if(fm||header.startsWith('BECMG')){
+     if(a<cursor)return null;
+     if(fm){
+       if(a>cursor)permanent.push({from:cursor,to:a,fields:state,label:'TAF'});
+       state=f;cursor=a;
+     }else{
+       if(b>cursor)permanent.push({from:cursor,to:b,fields:state,label:'TAF'});
+       const changed={...state,...f};
+       permanent.push({from:a,to:b,fields:changed,label:'BECMG'});
+       state=changed;cursor=b;
+     }
+   } else conditional.push({from:a,to:b,fields:f,label:header.split(/\s+\d{4}\/\d{4}/)[0]});
+ }
+ if(cursor<end)permanent.push({from:cursor,to:end,fields:state,label:'TAF'});
+ const all=[...permanent];
+ for(const p of conditional)for(const b of permanent){
+   const from=Math.max(p.from,b.from),to=Math.min(p.to,b.to);
+   if(from<to)all.push({from,to,fields:{...b.fields,...p.fields},label:p.label});
+ }
+ return {start,end,periods:all};
+}
+const WEATHER_REFRESH_MS=60*60000, WEATHER_MAX_FETCH_AGE_MS=WEATHER_REFRESH_MS+5*60000;
+function inspectWeather(data,now,until){
+ const fresh=!!data&&Number.isFinite(data.fetchedAt)&&now-data.fetchedAt<=WEATHER_MAX_FETCH_AGE_MS&&now-data.fetchedAt>=-60000;
+ const metar=data?.metar,taf=data?.taf,age=now-(metar?.reportTimestamp??NaN);
+ const metarFresh=fresh&&Number.isFinite(age)&&age>=-5*60000&&age<=90*60000;
+ // Ignore METAR trend forecasts after the observation.
+ const raw=String(metar?.rawOb||'').split(/\b(?:NOSIG|BECMG|TEMPO|RMK)\b/)[0].replace(/=/g,' ');
+ const current=classify(weatherFields(raw));
+ const parsed=tafPeriods(taf),tafAge=now-(taf?.reportTimestamp??NaN);
+ const tafFresh=fresh&&parsed&&Number.isFinite(tafAge)&&tafAge>=-5*60000&&tafAge<=18*3600000;
+ const covering=!!tafFresh&&parsed.start<=now&&parsed.end>=until;
+ const forecast=tafFresh?parsed.periods.filter(p=>p.from<until&&p.to>now).map(p=>({...p,from:Math.max(p.from,now),to:Math.min(p.to,until),...classify(p.fields)})):[];
+ const risks=forecast.filter(p=>p.rank>0).sort((a,b)=>a.from-b.from||b.rank-a.rank);
+ return {current,metarFresh,covering,forecast,risks,green:metarFresh&&current.category==='VFR'&&covering&&forecast.length>0&&forecast.every(p=>p.category==='VFR')};
+}
+
+ const box=document.getElementById('flightweather'),get=id=>document.getElementById(id);
+ const endpoint='https://ctr-brasov-aircraft.vercel.app/api/lrbv-weather-test';
+ const fmt=(x,withDate=false)=>new Intl.DateTimeFormat('ro-RO',{timeZone:'Europe/Bucharest',...(withDate?{day:'2-digit',month:'2-digit'}:{}),hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(x));
+ let payload=null,loading=true,failed=false,lastAttempt=0,refreshTimer=null,fetching=false;
+ function sunsetToday(){
+   const p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Bucharest',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+   return +sunset(new Date(+p.year,+p.month-1,+p.day,12),LAT,LON);
+ }
+ function show(tone,title,reason,compact=false){box.dataset.tone=tone;box.dataset.compact=String(compact);get('fwtitle').textContent=title;get('fwreason').textContent=reason;}
+ function render(){
+   const now=Date.now(),until=sunsetToday(),metar=payload?.metar,taf=payload?.taf;
+   const wx=inspectWeather(payload,now,Math.max(now,until));
+   const observed=wx.metarFresh&&wx.current.category!=='NECUNOSCUT'?wx.current.category:null;
+   const obs=airportObservation(metar?.rawOb);
+   for(const [key,value] of Object.entries(obs))get('fwobs-'+key).textContent=value;
+   const badge=get('fwobs-cat'),cat=wx.current.category;
+   const freshCat=wx.metarFresh&&cat!=='NECUNOSCUT';
+   badge.dataset.cat=freshCat?cat:'unknown';
+   badge.textContent=!metar?.rawOb?(loading?'Se încarcă…':'Indisponibil'):cat==='NECUNOSCUT'?'Necunoscut':!wx.metarFresh?cat+' · vechi':cat;
+   const reported=metar?.reportTimestamp;
+   const sameLocalDay=reported&&fmt(reported,true).slice(0,5)===fmt(now,true).slice(0,5);
+   get('fwobs-time').textContent=Number.isFinite(reported)?fmt(reported,!sameLocalDay)+(wx.metarFresh?'':' · raport vechi'):'—';
+   get('fwmetar-label').textContent='METAR'+(metar?.reportTimestamp?' · '+fmt(metar.reportTimestamp,true):'')+(observed?' · '+observed:metar?' · vechi/incomplet':'');
+   get('fwmetar').textContent=metar?.rawOb||'Indisponibil';
+   get('fwtaf-label').textContent='TAF'+(taf?.reportTimestamp?' · emis '+fmt(taf.reportTimestamp,true):'');
+   get('fwtaf').textContent=taf?.rawTAF||'Indisponibil';
+   get('fwchecked').textContent=payload?.fetchedAt?'Sursa: NOAA/NWS AWC · preluat '+fmt(payload.fetchedAt,true)+(failed?' · ultima verificare a eșuat':''):'Sursa: NOAA/NWS AWC · '+(loading?'se încarcă':'date indisponibile');
+   const riskLines=wx.risks.map(p=>fmt(p.from)+'–'+fmt(p.to)+' · '+p.label+' · '+p.category+' · '+p.reasons.join(', '));
+   get('fwforecast').textContent=Number.isFinite(until)&&now>=until?'Perioada până la apus s-a încheiat. METAR și TAF rămân disponibile pentru consultare.':riskLines.length?'Prognoză până la apus: '+[...new Set(riskLines)].join(' | '):wx.covering?(wx.green?'TAF și METAR indică VFR până la apus.':'Date incomplete sau condiții actuale sub VFR.'):'TAF nu acoperă integral perioada până la apus.';
+   if(Number.isFinite(until)&&now>=until){
+     return show('gray','LRBV · Ziua de zbor s-a încheiat',observed?'METAR: '+observed+(wx.current.reasons.length?' · '+wx.current.reasons[0]:''):(metar?.rawOb?'METAR: neconfirmat':'METAR: indisponibil'),true);
+   }
+   if(loading&&!payload)return show('gray','LRBV · Se încarcă METAR / TAF…','Verificare condiții până la apus');
+   if(wx.metarFresh&&wx.current.rank>0){
+     const extra=wx.risks[0];
+     return show('red','LRBV · NON-VFR acum ('+wx.current.category+')',
+       wx.current.reasons.join(' · ')+(extra?'\nTAF '+fmt(extra.from)+'–'+fmt(extra.to)+' · '+extra.category+' · '+extra.reasons.join(', '):''));
+   }
+   if(wx.risks.length){
+     const p=wx.risks[0],conditional=p.label!=='TAF';
+     return show('red','LRBV · '+(conditional?'Risc NON-VFR':'NON-VFR prognozat')+' ('+p.category+')',
+       fmt(p.from)+'–'+fmt(p.to)+' · '+(conditional?p.label+' · ':'')+p.reasons.join(' · '));
+   }
+   if(wx.green&&Number.isFinite(until))return show('green','LRBV · VFR estimat până la apus ('+fmt(until)+')','METAR + TAF · fără perioade sub VFR în prognoză');
+   const why=failed||!payload?'Sursa meteo momentan indisponibilă':!wx.metarFresh?'METAR lipsă sau expirat':!wx.covering?'TAF lipsă sau nu acoperă perioada până la apus':'Date insuficiente pentru clasificare';
+   show('gray','LRBV · VFR neconfirmat până la apus',why+(observed?' · METAR: '+observed:''));
+ }
+ async function refresh(){
+   if(fetching)return;
+   clearTimeout(refreshTimer);
+   fetching=true;lastAttempt=Date.now();
+   try{
+     const r=await fetch(endpoint,{cache:'no-cache'});
+     if(!r.ok)throw Error('HTTP '+r.status);
+     const data=await r.json();
+     if(data.station!=='LRBV'||!Number.isFinite(data.fetchedAt))throw Error('Date necunoscute');
+     payload=data;failed=false;
+   } catch(e){failed=true;console.warn('LRBV METAR/TAF indisponibil',e);}
+   finally{
+     fetching=false;loading=false;render();
+     refreshTimer=setTimeout(refresh,Math.max(0,WEATHER_REFRESH_MS-(Date.now()-lastAttempt)));
+   }
+ }
+ render();refresh();setInterval(render,30000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();if(Date.now()-lastAttempt>=WEATHER_REFRESH_MS)refresh();}});
+})();
+</script>
+</body></html>
