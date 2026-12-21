@@ -492,6 +492,23 @@ async function airportSnapshot(env){
   return row?.value?JSON.parse(row.value):null;
 }
 
+// A read-through fallback prevents a new deployment or a missed cron from
+// leaving the test without live observations. D1 grants a single 9-minute lease
+// across visitors/cron invocations, so the upstream is never polled per browser.
+async function refreshAirportsIfDue(env,maxAgeMs=12*60000){
+  const previous=await airportSnapshot(env);
+  const now=Date.now(),collected=Date.parse(previous?.collectedAt);
+  if(previous&&Number.isFinite(collected)&&now-collected<maxAgeMs)return previous;
+  const lease=await env.DB.prepare(`
+    INSERT INTO worker_state (key,value,updated_at) VALUES (?,?,?)
+    ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at
+    WHERE worker_state.updated_at<=?
+  `).bind("metar_airports_fetch_lease",String(now),now,now-9*60000).run();
+  if(!lease.meta?.changes)return previous;
+  try{return await collectAirports(env)}
+  catch(e){console.warn("METAR airports unavailable",String(e));if(previous)return previous;throw e}
+}
+
 async function scheduledCollect(event, env) {
   const now = new Date(event.scheduledTime || Date.now());
 
@@ -570,11 +587,15 @@ export default {
     }
 
     if (url.pathname === "/airports-test") {
-      const snapshot=await airportSnapshot(env);
-      return new Response(JSON.stringify(snapshot||{ok:false,error:"Airport collection pending"}),{
-        status:snapshot?200:503,
-        headers:{...headers,"Cache-Control":"public, max-age=60"}
-      });
+      try{
+        const snapshot=await refreshAirportsIfDue(env);
+        return new Response(JSON.stringify(snapshot||{ok:false,error:"Airport collection pending"}),{
+          status:snapshot?200:503,
+          headers:{...headers,"Cache-Control":snapshot?"public, max-age=60":"no-store"}
+        });
+      }catch(e){
+        return new Response(JSON.stringify({ok:false,error:String(e).slice(0,200)}),{status:503,headers:{...headers,"Cache-Control":"no-store"}});
+      }
     }
 
     if (url.pathname === "/history") {
@@ -688,6 +709,6 @@ if (url.pathname === "/stations") {
     // Independent collection: one batched AWC request every ten minutes.
     // Failures must not interrupt ANM, and the previous snapshot stays available.
     const minute=new Date(event.scheduledTime||Date.now()).getUTCMinutes();
-    if(minute%10===2)ctx.waitUntil(collectAirports(env).catch(e=>console.warn("METAR airports unavailable",String(e))));
+    if(minute%10===2)ctx.waitUntil(refreshAirportsIfDue(env,9*60000).catch(e=>console.warn("METAR airports unavailable",String(e))));
   },
 };
