@@ -116,6 +116,7 @@ async function loadNotams(){try{
 </script>
 <script>
 let airFullMap=null,airFullLayers=[],airFullAirspace=[],airFullPilotLayers=[],airFullRestrictionLayers=[],airWeatherLayers=[],airAnmLayers=[],airPgLayers=[],airTrailLayer=null,selectedAircraftHex=null,selectedWeather=false,selectedAnmStation=null,selectedPgStation=null,selectedAzlr=null,weatherData=null,anmStations=[],anmHistory={stations:{}},pgStations=[],pgHistory={stations:{}},restrictionData={items:[]},notamTomorrowMode=false,notamRedVisible=true,notamOrangeVisible=true,notamCorrVisible=false,weatherVisible=true;const aircraftTrails=new Map();
+const ANM_STALE_MS=150*60*1000;
 const ANM_ELEVATIONS={
  'anm-baraolt':508,
  'anm-brasov-ghimbav':534,
@@ -204,14 +205,14 @@ function weatherIcon(dir,speed,offline=false){
 function weatherGraph(points){
  const p=(points||[]).filter(x=>Number.isFinite(+x.t)&&(Number.isFinite(+x.windKmh)||Number.isFinite(+x.gustKmh)));
  if(!p.length)return '<div style="margin-top:5px;color:#666">Istoric 4 h indisponibil.</div>';
- const W=270,H=92,L=28,R=6,T=6,B=18,t0=Math.min(...p.map(x=>+x.t)),t1=Math.max(...p.map(x=>+x.t)),ymax=45;
+ const W=270,H=92,L=28,R=6,T=6,B=18,t0=Math.min(...p.map(x=>+x.t)),t1=Math.max(...p.map(x=>+x.t)),ymax=Math.max(45,Math.ceil(Math.max(...p.flatMap(x=>[Number(x.windKmh)||0,Number(x.gustKmh)||0]))/15)*15);
  const X=t=>L+(W-L-R)*(t1===t0?.5:(t-t0)/(t1-t0)),Y=v=>T+(H-T-B)*(1-v/ymax);
  const line=k=>p.filter(x=>Number.isFinite(+x[k])).map((x,i,a)=>(i?'L':'M')+X(+x.t).toFixed(1)+' '+Y(+x[k]).toFixed(1)).join(' ');
  const labels=[0,.5,1].map(q=>{const t=t0+(t1-t0)*q,ds=new Date(t).toLocaleTimeString('ro-RO',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit'});return '<text x="'+X(t).toFixed(1)+'" y="'+(H-3)+'" text-anchor="middle" font-size="9" fill="#666">'+ds+'</text>'}).join('');
- const grid=[45,30,15,0].map(v=>'<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'" stroke="'+(v===0?'#ddd':'#eee')+'"/><text x="2" y="'+(Y(v)+3)+'" font-size="9" fill="#666">'+v+'</text>').join('');
+ const grid=[ymax,ymax*2/3,ymax/3,0].map(v=>'<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'" stroke="'+(v===0?'#ddd':'#eee')+'"/><text x="2" y="'+(Y(v)+3)+'" font-size="9" fill="#666">'+v+'</text>').join('');
  const latest=[...p].reverse().find(x=>Number.isFinite(+x.windKmh)),lastWind=latest?+latest.windKmh:null;
  let band='';
- if(Number.isFinite(lastWind)&&lastWind>30)band='<rect x="'+L+'" y="'+Y(45)+'" width="'+(W-L-R)+'" height="'+(Y(30)-Y(45))+'" fill="rgba(220,38,38,.16)"/>';
+ if(Number.isFinite(lastWind)&&lastWind>30)band='<rect x="'+L+'" y="'+Y(ymax)+'" width="'+(W-L-R)+'" height="'+(Y(30)-Y(ymax))+'" fill="rgba(220,38,38,.16)"/>';
  else if(Number.isFinite(lastWind)&&lastWind>=15)band='<rect x="'+L+'" y="'+Y(30)+'" width="'+(W-L-R)+'" height="'+(Y(15)-Y(30))+'" fill="rgba(245,158,11,.18)"/>';
  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:92px;margin-top:5px;display:block">'+band+grid+'<path d="'+line('windKmh')+'" fill="none" stroke="#2563eb" stroke-width="2"/><path d="'+line('gustKmh')+'" fill="none" stroke="#f59e0b" stroke-width="2"/>'+labels+'</svg><div style="font-size:9px;margin-top:-2px"><span style="color:#2563eb;font-weight:800">— vânt</span> &nbsp; <span style="color:#d97706;font-weight:800">— rafală</span> · km/h</div>'
 }
@@ -223,7 +224,7 @@ function windCardinal(deg){
 function showWeatherInfo(){
  const box=document.getElementById('aircraftinfobox');if(!box||!weatherData?.current)return;
  const w=weatherData.current,s=weatherData.station||{},tm=Number.isFinite(+w.t)?new Date(+w.t).toLocaleTimeString('ro-RO',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit'}):'—';
- box.innerHTML='<div style="font-size:9px;line-height:1.25"><b style="font-size:10px">💨 '+esc(s.name||'Stație meteo')+'</b><br>Vânt: <b>'+(Number.isFinite(+w.windKmh)?Math.round(+w.windKmh):'—')+' km/h</b> · rafală '+(Number.isFinite(+w.gustKmh)?Math.round(+w.gustKmh):'—')+' km/h<br>Direcție: '+(Number.isFinite(+w.dir)?'<b>'+windCardinal(w.dir)+'</b> · '+Math.round(+w.dir)+'°':'—')+(Number.isFinite(+w.tempC)?' · 🌡️ '+(+w.tempC).toFixed(1)+' °C':'')+' · '+tm+weatherGraph(weatherData.history)+'</div>';
+ box.innerHTML='<div style="font-size:9px;line-height:1.25"><b style="font-size:10px">💨 '+esc(s.name||'Stație meteo')+'</b><br><span style="color:#666">METAR LRBV</span><br>Vânt: <b>'+(anmNum(w.windKmh)!==null?Math.round(+w.windKmh):'—')+' km/h</b> · rafală '+(Number.isFinite(+w.gustKmh)?Math.round(+w.gustKmh):'—')+' km/h<br>Direcție: '+(Number.isFinite(+w.dir)?'<b>'+windCardinal(w.dir)+'</b> · '+Math.round(+w.dir)+'°':'—')+(Number.isFinite(+w.tempC)?' · 🌡️ '+(+w.tempC).toFixed(1)+' °C':'')+' · '+tm+weatherGraph(weatherData.history)+'</div>';
  box.style.display='block';
 }
 function clearSelectedWeather(){selectedWeather=false;const box=document.getElementById('aircraftinfobox');if(box){box.style.display='none';box.innerHTML=''}}
@@ -232,8 +233,9 @@ function drawWeather(){
  airWeatherLayers.forEach(x=>airFullMap.removeLayer(x));airWeatherLayers=[];
  if(!weatherVisible||!weatherData?.station||!weatherData?.current)return;
  const s=weatherData.station,w=weatherData.current;
- if(!Number.isFinite(+s.lat)||!Number.isFinite(+s.lon))return;
- const m=L.marker([+s.lat,+s.lon],{icon:weatherIcon(w.dir,w.windKmh),zIndexOffset:900}).addTo(airFullMap);
+ if(anmNum(s.lat)===null||anmNum(s.lon)===null)return;
+ if(!airportWindPreferred()&&ghimbavFallback())return;
+ const m=L.marker([+s.lat,+s.lon],{icon:weatherIcon(w.dir,w.windKmh,!airportWindPreferred()),zIndexOffset:900}).addTo(airFullMap);
  m.on('click',()=>{if(selectedWeather){clearSelectedWeather();return}clearSelectedAircraft();selectedAnmStation=null;selectedAzlr=null;selectedWeather=true;showWeatherInfo()});
  airWeatherLayers.push(m);
 }
@@ -243,7 +245,7 @@ async function loadWeather(){
   if(!r.ok)throw Error('HTTP '+r.status);
   const d=await r.json();if(!d?.ok)throw Error(d?.error||'meteo');
   weatherData=d;
-  if(airFullMap&&document.getElementById('airmapfull')?.style.display==='block'){drawWeather();if(selectedWeather)showWeatherInfo()}
+  if(airFullMap&&document.getElementById('airmapfull')?.style.display==='block'){drawWeather();drawAnmWeather();if(selectedWeather){if(airportWindPreferred()||!ghimbavFallback())showWeatherInfo();else clearSelectedWeather()}if(selectedAnmStation&&airportWindPreferred()&&isGhimbav(anmStations.find(s=>s.id===selectedAnmStation)||{}))clearSelectedAnm()}
  }catch(e){console.warn('Meteo LRBV indisponibil',e)}
 }
 
@@ -327,11 +329,20 @@ function anmHistoryTime(x){
  if(/^\d+$/.test(String(v))){const n=Number(v);return n<1e12?n*1000:n}
  const n=Date.parse(String(v));return Number.isFinite(n)?n:NaN;
 }
+function anmNum(v){if(v===null||v===undefined||v===''||v==='-')return null;const n=Number(v);return Number.isFinite(n)?n:null}
+function anmFresh(t){return Number.isFinite(t)&&Date.now()-t<=ANM_STALE_MS&&t<=Date.now()+5*60000}
+function anmOffline(s){return !anmFresh(s.observedAt)||s.windKmh===null||s.windKmh<0}
+function isGhimbav(s){return String(s.id||'')==='anm-brasov-ghimbav'||/BRASOV[\s-]+GHIMBAV/i.test(String(s.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,''))}
+function airportWindPreferred(){const w=weatherData?.current,s=weatherData?.station;return !!(w&&s&&anmNum(s.lat)!==null&&anmNum(s.lon)!==null&&anmNum(w.windKmh)!==null&&anmNum(w.windKmh)>=0&&anmFresh(anmHistoryTime(w)))}
+function ghimbavFallback(){return anmStations.find(s=>isGhimbav(s)&&s.lat!==null&&s.lon!==null)}
 function showAnmInfo(s){
  const box=document.getElementById('aircraftinfobox');if(!box||!s)return;
- const tm=s.observedAt?new Date(s.observedAt).toLocaleTimeString('ro-RO',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit'}):'—';
- const all=anmHistory?.stations?.[String(s.id||'')]?.history||[],cut=Date.now()-4*3600*1000,h=all.filter(x=>Number.isFinite(+x.t)&&+x.t>=cut);
- box.innerHTML='<div style="font-size:9px;line-height:1.25"><b style="font-size:10px">💨 '+esc(s.name||'Stație ANM')+(Number.isFinite(+s.elevationM)?' &nbsp; '+Math.round(+s.elevationM)+'m':'')+'</b><br>Vânt: <b>'+(Number.isFinite(+s.windKmh)?Math.round(+s.windKmh):'—')+' km/h</b><br>Direcție: '+(Number.isFinite(+s.dir)?'<b>'+windCardinal(s.dir)+'</b> · '+Math.round(+s.dir)+'°':'—')+(Number.isFinite(+s.tempC)?' · 🌡️ '+(+s.tempC).toFixed(1)+' °C':'')+(Number.isFinite(+s.pressureHpa)?' · '+Math.round(+s.pressureHpa)+' hPa':'')+' · '+tm+(h.length?weatherGraph(h):'<br><span style="color:#666">Istoricul se colectează; apar puncte noi după actualizările ANM.</span>')+'<br><span style="color:#666">ANM România</span></div>';
+ const tm=Number.isFinite(s.observedAt)?new Date(s.observedAt).toLocaleString('ro-RO',{timeZone:'Europe/Bucharest',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+ const all=anmHistory?.stations?.[String(s.id||'')]?.history||[],cut=Date.now()-4*3600*1000,h=all.filter(x=>Number.isFinite(x.t)&&x.t>=cut);
+ const offline=anmOffline(s),fallback=isGhimbav(s)?'<br><b>Rezervă ANM · METAR LRBV indisponibil sau vechi</b>':'';
+ box.innerHTML='<div style="font-size:9px;line-height:1.25"><b style="font-size:10px">💨 '+esc(s.name||'Stație ANM')+(Number.isFinite(s.elevationM)?' &nbsp; '+Math.round(s.elevationM)+'m':'')+'</b>'+fallback+
+ (offline?'<br><b style="color:#6b7280">Date indisponibile sau vechi</b>':'')+
+ '<br>Vânt: <b>'+(Number.isFinite(s.windKmh)?Math.round(s.windKmh)+' km/h':'—')+'</b><br>Direcție: '+(Number.isFinite(s.dir)?'<b>'+windCardinal(s.dir)+'</b> · '+Math.round(s.dir)+'°':'—')+(Number.isFinite(s.tempC)?' · 🌡️ '+s.tempC.toFixed(1)+' °C':'')+(Number.isFinite(s.pressureHpa)?' · '+Math.round(s.pressureHpa)+' hPa':'')+'<br>Observat: '+tm+(h.length?weatherGraph(h):'<br><span style="color:#666">Istoric 4 h în curs de colectare.</span>')+'<br><span style="color:#666">ANM România</span></div>';
  box.style.display='block';
 }
 async function loadAnmStationHistory(stationId){
@@ -340,12 +351,12 @@ async function loadAnmStationHistory(stationId){
   if(!r.ok)throw Error('HTTP '+r.status);
   const d=await r.json();if(!d?.ok)throw Error(d?.error||'history');
   anmHistory.stations=anmHistory.stations||{};
-  anmHistory.stations[stationId]={history:(d.history||[]).map(x=>({
-   t:+x.observed_at,
-   windKmh:Number.isFinite(+x.wind_kmh)?+x.wind_kmh:null,
-   dir:Number.isFinite(+x.wind_dir)?+x.wind_dir:null,
-   tempC:Number.isFinite(+x.temperature_c)?+x.temperature_c:null,
-   pressureHpa:Number.isFinite(+x.pressure_hpa)?+x.pressure_hpa:null
+  if((d.history||[]).length)anmHistory.stations[stationId]={history:(d.history||[]).map(x=>({
+   t:anmHistoryTime(x),
+   windKmh:anmNum(x.wind_kmh),
+   dir:anmNum(x.wind_dir),
+   tempC:anmNum(x.temperature_c),
+   pressureHpa:anmNum(x.pressure_hpa)
   }))};
  }catch(e){console.warn('Istoric ANM D1 indisponibil',e)}
 }
@@ -355,10 +366,10 @@ function drawAnmWeather(){
  airAnmLayers.forEach(x=>airFullMap.removeLayer(x));airAnmLayers=[];
  if(!weatherVisible)return;
  for(const s of (anmStations||[])){
-  if(!Number.isFinite(+s.lat)||!Number.isFinite(+s.lon))continue;
-  if(/BRASOV\s+GHIMBAV/i.test(String(s.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')))continue;
-  const m=L.marker([+s.lat,+s.lon],{icon:weatherIcon(s.dir,s.windKmh),zIndexOffset:880}).addTo(airFullMap);
-  m.on('click',async()=>{const id=String(s.id||s.name||'');if(selectedAnmStation===id){clearSelectedAnm();return}clearSelectedAircraft();selectedWeather=false;selectedAnmStation=id;await loadAnmStationHistory(id);showAnmInfo(s)});
+  if(!Number.isFinite(s.lat)||!Number.isFinite(s.lon))continue;
+  if(isGhimbav(s)&&airportWindPreferred())continue;
+  const m=L.marker([s.lat,s.lon],{icon:weatherIcon(s.dir,s.windKmh,anmOffline(s)),zIndexOffset:880}).addTo(airFullMap);
+  m.on('click',async()=>{const id=String(s.id||s.name||'');if(selectedAnmStation===id){clearSelectedAnm();return}clearSelectedAircraft();selectedWeather=false;selectedAnmStation=id;await loadAnmStationHistory(id);if(selectedAnmStation===id)showAnmInfo(s)});
   airAnmLayers.push(m);
  }
 }
@@ -366,32 +377,43 @@ async function loadAnmWeather(){
  try{
   let d=null;
   try{
-   const r=await fetch('https://ctr-brasov-weather.danbrasov77.workers.dev/stations',{cache:'no-store'});
-   if(r.ok){const x=await r.json();if(x?.ok)d=x}
+   const r=await fetch('https://ctr-brasov-weather.danbrasov77.workers.dev/stations?scope=ro',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+   if(r.ok){const x=await r.json();if(x?.ok&&x.scope==='ro'&&Array.isArray(x.stations)&&x.stations.length)d=x}
   }catch(e){}
   if(!d){
-   const r=await fetch('https://ctr-brasov-aircraft.vercel.app/api/anm',{cache:'no-store'});
+   try{
+    // Official ANM snapshot refreshed by a separate GitHub Actions test job.
+    const r=await fetch('https://raw.githubusercontent.com/danbrasov/ctr-brasov/main/anm-national-test.json?m='+Math.floor(Date.now()/60000),{cache:'no-store',signal:AbortSignal.timeout(8000)});
+    if(r.ok){const x=await r.json();if(x?.ok&&x.scope==='ro'&&Array.isArray(x.stations)&&x.stations.length){d=x;for(const [id,h] of Object.entries(x.histories||{}))anmHistory.stations[id]={history:h}}}
+   }catch(e){console.warn('Snapshot național ANM indisponibil',e)}
+  }
+  if(!d){
+   // During rollout or an upstream outage, retain the last national set.
+   if(anmStations.length>30){drawAnmWeather();return}
+   const r=await fetch('https://ctr-brasov-weather.danbrasov77.workers.dev/stations',{cache:'no-store'});
    if(!r.ok)throw Error('HTTP '+r.status);
    const x=await r.json();if(!x?.ok)throw Error(x?.error||'ANM');d=x
   }
   anmStations=(d.stations||[]).map(s=>({
    id:s.id||s.station_id,
    name:s.name||s.station_name,
-   lat:Number.isFinite(+s.lat)?+s.lat:+s.latitude,
-   lon:Number.isFinite(+s.lon)?+s.lon:+s.longitude,
-   elevationM:(s.elevationM!==null&&s.elevationM!==undefined&&Number.isFinite(+s.elevationM))?+s.elevationM:((s.elevation_m!==null&&s.elevation_m!==undefined&&Number.isFinite(+s.elevation_m))?+s.elevation_m:(ANM_ELEVATIONS[String(s.id||s.station_id||'')]??null)),
-   windKmh:Number.isFinite(+s.windKmh)?+s.windKmh:+s.wind_kmh,
-   dir:Number.isFinite(+s.dir)?+s.dir:+s.wind_dir,
-   tempC:Number.isFinite(+s.tempC)?+s.tempC:(Number.isFinite(+s.temperature_c)?+s.temperature_c:null),
-   pressureHpa:Number.isFinite(+s.pressureHpa)?+s.pressureHpa:(Number.isFinite(+s.pressure_hpa)?+s.pressure_hpa:null),
-   observedAt:s.observedAt||s.observed_at||null
-  }));
+   lat:anmNum(s.lat??s.latitude),
+   lon:anmNum(s.lon??s.longitude),
+   elevationM:anmNum(s.elevationM??s.elevation_m)??ANM_ELEVATIONS[String(s.id||s.station_id||'')]??null,
+   windKmh:anmNum(s.windKmh??s.wind_kmh),
+   dir:anmNum(s.dir??s.wind_dir),
+   tempC:anmNum(s.tempC??s.temperature_c),
+   pressureHpa:anmNum(s.pressureHpa??s.pressure_hpa),
+   observedAt:anmHistoryTime(s)
+  })).filter(s=>s.id&&s.lat!==null&&s.lon!==null);
+  const meteoBtn=document.getElementById('meteobtn');
+  if(meteoBtn)meteoBtn.title=d.scope==='ro'?'ANM România: '+anmStations.length+' stații':'ANM: doar stațiile locale (colectarea națională în așteptare)';
   if(airFullMap&&document.getElementById('airmapfull')?.style.display==='block'){
-   drawAnmWeather();
+   drawAnmWeather();drawWeather();
    if(selectedAnmStation){
     await loadAnmStationHistory(selectedAnmStation);
     const s=anmStations.find(x=>String(x.id||x.name||'')===selectedAnmStation);
-    if(s)showAnmInfo(s);else selectedAnmStation=null
+    if(s&&!(isGhimbav(s)&&airportWindPreferred()))showAnmInfo(s);else clearSelectedAnm()
    }
   }
  }catch(e){console.warn('Stații ANM indisponibile',e)}
