@@ -351,7 +351,7 @@ async function loadAnmStationHistory(stationId){
   if(!r.ok)throw Error('HTTP '+r.status);
   const d=await r.json();if(!d?.ok)throw Error(d?.error||'history');
   anmHistory.stations=anmHistory.stations||{};
-  anmHistory.stations[stationId]={history:(d.history||[]).map(x=>({
+  if((d.history||[]).length)anmHistory.stations[stationId]={history:(d.history||[]).map(x=>({
    t:anmHistoryTime(x),
    windKmh:anmNum(x.wind_kmh),
    dir:anmNum(x.wind_dir),
@@ -377,9 +377,16 @@ async function loadAnmWeather(){
  try{
   let d=null;
   try{
-   const r=await fetch('https://ctr-brasov-weather.danbrasov77.workers.dev/stations?scope=ro',{cache:'no-store'});
+   const r=await fetch('https://ctr-brasov-weather.danbrasov77.workers.dev/stations?scope=ro',{cache:'no-store',signal:AbortSignal.timeout(8000)});
    if(r.ok){const x=await r.json();if(x?.ok&&x.scope==='ro'&&Array.isArray(x.stations)&&x.stations.length)d=x}
   }catch(e){}
+  if(!d){
+   try{
+    // Official ANM snapshot refreshed by a separate GitHub Actions test job.
+    const r=await fetch('https://raw.githubusercontent.com/danbrasov/ctr-brasov/main/anm-national-test.json?m='+Math.floor(Date.now()/60000),{cache:'no-store',signal:AbortSignal.timeout(8000)});
+    if(r.ok){const x=await r.json();if(x?.ok&&x.scope==='ro'&&Array.isArray(x.stations)&&x.stations.length){d=x;for(const [id,h] of Object.entries(x.histories||{}))anmHistory.stations[id]={history:h}}}
+   }catch(e){console.warn('Snapshot național ANM indisponibil',e)}
+  }
   if(!d){
    // During rollout or an upstream outage, retain the last national set.
    if(anmStations.length>30){drawAnmWeather();return}
