@@ -417,6 +417,80 @@ async function cleanupOldWeather(env) {
     .run();
 }
 
+// Romanian airports with verified METAR observations (AWC); LRBV remains on its existing feed.
+const METAR_AIRPORTS = {
+  LRAR:["Arad",46.176,21.264,102],
+  LRBC:["Bacău",46.522,26.910,183],
+  LRBM:["Baia Mare",47.658,23.470,180],
+  LRBS:["București–Băneasa",44.511,26.078,91],
+  LRCK:["Constanța–Mihail Kogălniceanu",44.362,28.488,108],
+  LRCL:["Cluj-Napoca",46.783,23.676,313],
+  LRCV:["Craiova",44.310,23.867,192],
+  LRIA:["Iași",47.164,27.627,71],
+  LROD:["Oradea",47.036,21.896,132],
+  LROP:["București–Otopeni",44.572,26.102,92],
+  LRSB:["Sibiu",45.789,24.091,442],
+  LRSM:["Satu Mare",47.703,22.886,123],
+  LRSV:["Suceava",47.686,26.354,406],
+  LRTC:["Tulcea",45.065,28.716,52],
+  LRTM:["Târgu Mureș",46.468,24.421,289],
+  LRTR:["Timișoara",45.811,21.333,104],
+};
+const AIRPORT_STATE = "metar_airports_snapshot";
+const AWC_METAR_URL = "https://aviationweather.gov/api/data/metar?ids="+Object.keys(METAR_AIRPORTS).join(",")+"&format=json&hours=4";
+function metarNumber(value) {
+  if(value===null||value===undefined||value===""||value==="VRB")return null;
+  const n=Number(value);
+  return Number.isFinite(n)?n:null;
+}
+function knotsToKmh(value){
+  const n=metarNumber(value);
+  return n!==null&&n>=0?Math.round(n*18.52)/10:null;
+}
+function metarTime(row) {
+  const obs=metarNumber(row.obsTime);
+  if(obs!==null && obs>0)return obs<1e12?obs*1000:obs;
+  const r=Date.parse(row.reportTime);
+  return Number.isFinite(r)?r:null;
+}
+function parseAirportMetars(rows, now=Date.now()) {
+  if(!Array.isArray(rows)||!rows.length)throw Error("AWC returned no METAR reports");
+  const groups=new Map(Object.keys(METAR_AIRPORTS).map(id=>[id,new Map()]));
+  for(const row of rows){
+    const group=groups.get(row.icaoId),t=metarTime(row);
+    if(!group||!Number.isFinite(t)||t<now-4*3600000||t>now+5*60000)continue;
+    const dir=metarNumber(row.wdir),speed=knotsToKmh(row.wspd);
+    const p={t,windKmh:speed,gustKmh:knotsToKmh(row.wgst),dir:dir!==null&&dir>=0&&dir<=360&&speed!==0?dir:null,
+      tempC:metarNumber(row.temp),dewC:metarNumber(row.dewp),pressureHpa:metarNumber(row.altim),
+      category:typeof row.fltCat==="string"?row.fltCat:null,raw:typeof row.rawOb==="string"?row.rawOb:null};
+    const old=group.get(t);
+    // METAR corrections can supersede an earlier report for the same observation time.
+    const receipt=Date.parse(row.receiptTime);
+    if(!old||receipt>old.receipt)group.set(t,{point:p,receipt:Number.isFinite(receipt)?receipt:0});
+  }
+  const stations=Object.entries(METAR_AIRPORTS).map(([id,[name,lat,lon,elevationM]])=>{
+    const history=[...groups.get(id).values()].map(x=>x.point).sort((a,b)=>a.t-b.t);
+    return {id,name:"Aeroport "+name,lat,lon,elevationM,current:history.at(-1)||null,history};
+  });
+  if(!stations.some(s=>s.current))throw Error("AWC returned no recent reports for the requested airports");
+  return {ok:true,source:"NOAA/NWS Aviation Weather Center · METAR",collectedAt:new Date(now).toISOString(),stations};
+}
+async function collectAirports(env) {
+  const r=await fetch(AWC_METAR_URL,{headers:{Accept:"application/json","User-Agent":"CTR-Brasov-Weather/2.0 Romania METAR"},signal:AbortSignal.timeout(20000)});
+  if(!r.ok)throw Error("AWC METAR HTTP "+r.status);
+  const snapshot=parseAirportMetars(await r.json());
+  await ensureStateTable(env);
+  await env.DB.prepare(`
+    INSERT INTO worker_state (key,value,updated_at) VALUES (?,?,?)
+    ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at
+  `).bind(AIRPORT_STATE,JSON.stringify(snapshot),Date.now()).run();
+  return snapshot;
+}
+async function airportSnapshot(env){
+  const row=await env.DB.prepare("SELECT value FROM worker_state WHERE key=? LIMIT 1").bind(AIRPORT_STATE).first();
+  return row?.value?JSON.parse(row.value):null;
+}
+
 async function scheduledCollect(event, env) {
   const now = new Date(event.scheduledTime || Date.now());
 
@@ -492,6 +566,14 @@ export default {
           }
         );
       }
+    }
+
+    if (url.pathname === "/airports-test") {
+      const snapshot=await airportSnapshot(env);
+      return new Response(JSON.stringify(snapshot||{ok:false,error:"Airport collection pending"}),{
+        status:snapshot?200:503,
+        headers:{...headers,"Cache-Control":"public, max-age=60"}
+      });
     }
 
     if (url.pathname === "/history") {
@@ -593,6 +675,7 @@ if (url.pathname === "/stations") {
           "/status",
           "/stations",
           "/stations?scope=ro",
+          "/airports-test",
         ],
       }),
       { headers }
@@ -600,8 +683,10 @@ if (url.pathname === "/stations") {
   },
 
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(
-      scheduledCollect(event, env)
-    );
+    ctx.waitUntil(scheduledCollect(event, env));
+    // Independent collection: one batched AWC request every ten minutes.
+    // Failures must not interrupt ANM, and the previous snapshot stays available.
+    const minute=new Date(event.scheduledTime||Date.now()).getUTCMinutes();
+    if(minute%10===2)ctx.waitUntil(collectAirports(env).catch(e=>console.warn("METAR airports unavailable",String(e))));
   },
 };
