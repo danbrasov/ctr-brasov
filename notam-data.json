@@ -1,24 +1,26 @@
 {
   "source": "https://flightplan.romatsa.ro/init/notam/getnotamlist?twr=LRBV",
-  "checkedAt": "2026-12-26T14:49:04.714084+00:00",
+  "checkedAt": "2026-12-26T19:11:51.639815+00:00",
   "zones": {
     "AZLR1": {
-      "notam": "D7826/2026",
-      "from": "2612260800",
-      "to": "2612261500",
+      "notam": "D7905/2026",
+      "from": "2612270800",
+      "to": "2612271500",
       "lower": "GND",
       "upper": "FL090",
-      "matches": 2,
-      "activeMatches": 1
+      "matches": 1,
+      "activeMatches": 0,
+      "status": "upcoming"
     },
     "AZLR2": {
-      "notam": "D7827/2026",
-      "from": "2612260800",
-      "to": "2612261500",
+      "notam": "D7906/2026",
+      "from": "2612270800",
+      "to": "2612271500",
       "lower": "GND",
       "upper": "FL060",
-      "matches": 2,
-      "activeMatches": 1
+      "matches": 1,
+      "activeMatches": 0,
+      "status": "upcoming"
     },
     "AZLR3": {
       "notam": null,
